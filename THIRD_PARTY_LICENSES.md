@@ -12,7 +12,8 @@ Status from the author's knowledge (mid-2026), **confirm with `licenses_scan.py`
 
 | Package | Licence (expected) | Why it matters | Action |
 |---|---|---|---|
-| PyQt6 | **GPL-3.0-only** (confirmed by licenses_scan); PyQt6-Qt6 is LGPL-3.0 | Distributing an app that imports PyQt6 can require GPL for the whole app. Not imported by the published core or toolkit (only named as an optional module in `selftest.py`) | Before a packaged release: choose PySide6 (LGPL), a web UI (HTML + pywebview, BSD), a separate GPL GUI process, or the commercial Riverbank licence |
+| PySide6 / Qt (the GUI toolkit used by the windows) | LGPL-3.0 (PySide6 and Qt); Qt Multimedia ships FFmpeg under LGPL-2.1+ | Allowed in a closed or open app if the LGPL conditions are met | Ship the LGPL text and notices; build with PyInstaller **one-folder** (not one-file) so the user can replace the Qt libraries; do not modify Qt; offer or link the Qt/PySide6 source |
+| PyQt6 | GPL-3.0-only (replaced by PySide6) | Must NOT be installed in the build environment or bundled: it would make the GUI GPL | Remove from `requirements.txt`; build only from the PySide6 environment |
 | piper-tts (1.x) | **GPL-3.0-or-later** (confirmed by licenses_scan) | `jarvis_audio.py` imports it lazily (`from piper import PiperVoice`) inside a try block and falls back to the Windows voice. It is **not** in `requirements.txt` and **not** bundled | Keep it optional: the user installs it. Do not bundle it in a build, or call Piper as a separate program, or switch the default voice engine |
 | edge-tts | LGPL-3.0 | Unofficial client of an online Microsoft service; online, against the "offline" goal | Keep optional, not bundled |
 | elevenlabs | MIT | Cloud service with its own terms | Keep optional, not bundled |
@@ -61,7 +62,7 @@ The phrases in `sounds\` were generated with fish.audio. Their commercial use an
 ## 6. How the packaged build ("Коробка") should handle this
 
 - The installer ships only Apache-2.0 / permissive code. Optional third-party parts (Piper, voices, models, KoboldCpp, llama.cpp binaries) are downloaded from their own sources after the user sees their licences, and are not part of the installer.
-- The GUI must not be a GPL-bound part of the core: use PySide6 or a web UI, or a separate process with a clear protocol if PyQt6 is kept.
+- The GUI uses PySide6 (LGPL), not PyQt6. Build from an environment that has no PyQt6 and no piper-tts, as one-folder, with all licence texts included.
 - Run `python tools\licenses_scan.py --req requirements.txt` before every release and update this file.
 
 ## 7. Your own code

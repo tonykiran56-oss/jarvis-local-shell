@@ -23,7 +23,7 @@ Speech goes in (Vosk), a router maps it to *whitelisted* actions, and every skil
 
 The framework: command router, skill registry and manifest, dialogue context and follow-ups, macros, scenarios, configuration builder, memory (SQLite + optional vector search), status panel, optional local LLM bridge (llama.cpp server), and the core skills (`selftest`, `status_cmd`, `followup_cmd`, `ctx_cmd`, `more_cmd`, `memory_review`, `macros`, `scenario_cmd`).
 
-Not included (planned as separate packages): the larger toolkit of Windows skills (windows/processes, audio, browser, mail, screen reading), GUI panels (they use PyQt6, which is GPL-3.0/commercial), the orb visualisation, models, voices and installers.
+Not included (planned as separate packages): the larger toolkit of Windows skills (windows/processes, audio, browser, mail, screen reading), GUI panels (they use PySide6, LGPL-3.0), the orb visualisation, models, voices and installers.
 
 ## Requirements
 
@@ -86,7 +86,7 @@ The English pack (`lang\commands_en.json`, `lang\replies_en.json`) is bilingual 
 
 More skills are published separately as groups in
 [jarvis-local-toolkit](https://github.com/tonykiran56-oss/jarvis-local-toolkit):
-`system`, `web`, `notes`, `voice`, `mail`. Install the core first, then add a group:
+`system`, `web`, `notes`, `voice`, `mail`, `wellbeing`. Install the core first, then add a group:
 
     python install_group.py system --target C:\jarvis --apply --pip
     python skills_manifest.py --lock
@@ -140,6 +140,16 @@ See `AGENTS.md` for the architecture and the rules a contributor (human or AI) m
 ## Roadmap
 
 Toolkit packages, installer/portable build (with language choice), two-language recognition, hardening and more tests.
+
+## Free and paid
+
+The code in this repository is free (Apache-2.0, commercial use allowed) and will stay free. What may be offered separately as a paid service, never as a condition for using the code:
+
+- installation and setup on your PC, support;
+- custom skills written for your tasks;
+- ready-made packs for specific professions (kept separate from this repository).
+
+Models, voices and third-party programs are not part of the code and keep their own licenses (see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)). Requests: GitHub Issues.
 
 ## License
 

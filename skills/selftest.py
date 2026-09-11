@@ -26,7 +26,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OK, WARN, FAIL = "OK", "WARN", "FAIL"
 
 CORE_MODULES = ("vosk", "sounddevice", "numpy", "requests", "psutil")
-OPTIONAL_MODULES = ("pycaw", "comtypes", "keyboard", "win32api", "PyQt6", "rapidocr_onnxruntime", "huggingface_hub")
+OPTIONAL_MODULES = ("pycaw", "comtypes", "keyboard", "win32api", "PySide6", "rapidocr_onnxruntime", "huggingface_hub")
 JSON_FILES = ("settings.json", "macros.json", "sites.json", "processes.json", "tasks.json", "cluster.json", "intents.json")
 SOUND_EXT = (".wav", ".mp3", ".ogg", ".flac")
 # фраза -> имя действия, которое ДОЛЖНО сработать (ловит поломку порядка навыков)
