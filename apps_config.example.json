@@ -1,0 +1,46 @@
+{
+  "speccy": {
+    "exe_path": "C:\\Program Files\\Speccy\\Speccy64.exe"
+  },
+  "scrcpy": {
+    "dir": "C:\\Program Files\\scrcpy",
+    "args": [
+      "--video-bit-rate",
+      "8M",
+      "--turn-screen-off",
+      "--max-size",
+      "1920"
+    ]
+  },
+  "wps_office": {
+    "exe_path": "C:\\Program Files\\WPS Office\\ksolaunch.exe",
+    "search_dirs": [
+      "C:\\Program Files\\WPS Office",
+      "C:\\Program Files (x86)\\WPS Office",
+      "%LOCALAPPDATA%\\Kingsoft\\WPS Office"
+    ],
+    "executables": [
+      "ksolaunch.exe",
+      "wps.exe",
+      "wpsoffice.exe"
+    ]
+  },
+  "chrome": {
+    "paths": [
+      "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+      "%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe"
+    ],
+    "args": [
+      "--profile-directory=Default"
+    ]
+  },
+  "telegram": {
+    "paths": [
+      "%APPDATA%\\Telegram Desktop\\Telegram.exe",
+      "%LOCALAPPDATA%\\Telegram Desktop\\Telegram.exe",
+      "C:\\Program Files\\Telegram Desktop\\Telegram.exe",
+      "C:\\Program Files (x86)\\Telegram Desktop\\Telegram.exe"
+    ]
+  }
+}

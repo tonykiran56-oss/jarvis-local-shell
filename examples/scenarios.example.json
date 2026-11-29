@@ -1,0 +1,22 @@
+{
+  "scenarios": [
+    {
+      "id": "evening_check",
+      "title": "Вечерняя проверка",
+      "triggers": [
+        "вечерняя проверка"
+      ],
+      "steps": [
+        {
+          "do": "get",
+          "what": "cpu_ram",
+          "as": "load"
+        },
+        {
+          "do": "say",
+          "text": "Нагрузка: {load}."
+        }
+      ]
+    }
+  ]
+}

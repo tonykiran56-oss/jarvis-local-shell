@@ -1,0 +1,8 @@
+# Ядро (обязательно). Windows 10/11, Python 3.11-3.13 (python.org; не Microsoft Store).
+numpy
+requests
+pygame
+pydub
+audioop-lts; python_version >= "3.13"   # pydub использует audioop, удалённый из стандартной библиотеки в 3.13
+sounddevice
+vosk

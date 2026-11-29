@@ -1,0 +1,46 @@
+# --- личное и секреты (НИКОГДА в репозиторий) ---
+*.db
+*.log
+*.bak
+*.bek
+.env
+settings.json
+secrets*
+*token*
+phone_ip.txt
+alerts_state.json
+seen.json
+proactive_state.json
+sync_state.json
+chat.log
+output/
+memory_backup/
+cfg_backup/
+cfg_added.json
+cfg_changes.log
+skills_approved/
+skills_lock.json
+apps_config.json
+cluster.json
+phone.json
+gpu.json
+dispatcher.json
+macros.json
+scenarios.json
+sites.json
+intents.json
+tasks.json
+# --- тяжёлое и чужое: скачивается отдельно ---
+models/
+model/
+piper/
+sounds/
+Tools/
+venv/
+*.exe
+*.gguf
+*.bin
+# --- служебное ---
+__pycache__/
+*.pyc
+.vscode/

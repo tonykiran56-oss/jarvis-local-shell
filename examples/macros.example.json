@@ -1,0 +1,21 @@
+{
+  "macros": [
+    {
+      "id": "focus_mode",
+      "title": "Режим работы",
+      "triggers": [
+        "включи режим работы"
+      ],
+      "actions": [
+        {
+          "do": "powerplan",
+          "value": "balanced"
+        },
+        {
+          "do": "say",
+          "value": "Режим работы включён."
+        }
+      ]
+    }
+  ]
+}
