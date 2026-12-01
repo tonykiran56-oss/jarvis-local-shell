@@ -8,6 +8,5 @@ Pillow            # скриншоты, OCR
 uiautomation      # чтение окон (UIA)
 fastembed         # смысловой поиск по памяти и документации
 piper-tts         # голос Piper
-pyttsx3           # запасной голос
 faster-whisper    # голосовые из Telegram
 # PyQt6 НЕ входит в ядро (лицензия GPL-3.0/коммерческая): окна и панели будут в «Коробке».

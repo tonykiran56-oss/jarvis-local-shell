@@ -1256,5 +1256,10 @@ def start_reminders():
     threading.Thread(target=_hotkey_watch, daemon=True).start()
     smart.start_watcher()
     # --- телеграм ---
-    import tg_control
-    tg_control.start()
+    try:
+        import tg_control
+    except ImportError:
+        return
+    tg_control.send(t)
+    
+   

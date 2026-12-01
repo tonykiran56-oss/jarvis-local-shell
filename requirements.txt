@@ -6,3 +6,4 @@ pydub
 audioop-lts; python_version >= "3.13"   # pydub использует audioop, удалённый из стандартной библиотеки в 3.13
 sounddevice
 vosk
+pyttsx3           # запасной голос Windows (без него ассистент молчит)
