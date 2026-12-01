@@ -182,9 +182,12 @@ def main():
     planner.start(lambda text: handle("джарвис " + text), say=say_text)
     hwctl.startup()
 
-    # --- телеграм ---
-    import tg_control
-    tg_control.start()
+    # --- телеграм (модуль не входит в ядро) ---
+    try:
+        import tg_control
+        tg_control.start()
+    except ImportError:
+        pass
     textbridge.start()
     try:
         import phone_queue  # команды с телефона (по умолчанию выключено: phone.json)
