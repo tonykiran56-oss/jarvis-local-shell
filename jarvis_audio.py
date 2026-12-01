@@ -426,13 +426,15 @@ def say_text(text: str, emotion: str = "neutral") -> None:
                 orb_client.speaking(False)
             except ImportError:
                 pass
-def say_assembled(words_list: list):
-    """Собирает фразу из готовых файлов и играет её."""
+def say_assembled(words_list: list, fallback_text: str = ""):
+    """Собирает фразу из готовых файлов и играет её.
+    Если каких-то файлов нет, читает fallback_text обычным голосом (TTS)."""
     if not tts_enabled():
         return
     combined = AudioSegment.empty()
     base_path = os.path.join(SOUNDS, "base")
-    
+    missing = []
+
     for word in words_list:
         path = os.path.join(base_path, f"{word}.wav")
         if os.path.exists(path):
@@ -440,8 +442,14 @@ def say_assembled(words_list: list):
             # Добавляем небольшую паузу между словами (50 мс)
             combined += sound + AudioSegment.silent(duration=50)
         else:
-            print(f"Внимание: файл {word}.wav не найден!")
-            
+            missing.append(word)
+
+    if missing:
+        print("Внимание: нет файлов:", ", ".join(missing))
+        if fallback_text:
+            say_text(fallback_text)
+            return
+
     if len(combined) == 0:
         return
         

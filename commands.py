@@ -343,8 +343,11 @@ def act_time():
     if m > 0:
         words += [str(m), _ru_form(m, "minuta", "minuty", "minut")]       # 21 минута, 32 минуты, 15 минут
     from jarvis_audio import say_assembled
-    say_assembled(words)
-    print("Джарвис:", f"Сейчас {h}:{m:02d}")
+    spoken = f"Сейчас {h} {_ru_form(h, 'час', 'часа', 'часов')}"
+    if m > 0:
+        spoken += f" {m} {_ru_form(m, 'минута', 'минуты', 'минут')}"
+    say_assembled(words, spoken)
+    print("Джарвис:", f"Сейчас {h}:{m:02d}")    
 
 
 _TIMER_CANCEL_STEMS = ("отмен", "отключ", "останов", "сброс", "убер", "убир")
@@ -449,8 +452,12 @@ def act_date():
     words = ["seichas", str(d), month_file, str(y), "goda"]
     
     from jarvis_audio import say_assembled
-    say_assembled(words)
+    _gen = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля",
+            "августа", "сентября", "октября", "ноября", "декабря"]
+    spoken = f"Сегодня {d} {_gen[m - 1]} {y} года"
+    say_assembled(words, spoken)
     print("Джарвис:", f"Сегодня {d} числа, {m} месяца {y} года")
+    
 # ======================= СВОДКА И СТАТУС =======================
 def get_latest_digest():
     out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
