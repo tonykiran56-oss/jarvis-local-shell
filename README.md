@@ -6,7 +6,7 @@ A local shell for your PC, inspired by the concept of J.A.R.V.I.S. **This projec
 
 Speech goes in (Vosk), a router maps it to *whitelisted* actions, and every skill you load is hash-checked, versioned and reversible. Everything runs on your own machine: no cloud account, no telemetry. The network is used only for features you explicitly invoke (for example web search).
 
-> **Status: Alpha.** The core starts and passes its phrase tests on a clean Windows install. Voice input/output on a fresh machine (Vosk model, audio device, TTS voices) has not been tested end-to-end yet. Expect rough edges. Voice commands are currently **Russian**.
+> **Status: Alpha.** The core starts and passes its phrase tests on a clean Windows install. Voice input and a spoken reply have been verified on one clean machine only. Expect rough edges. Voice commands are currently **Russian**.
 
 ## Why it is different
 
@@ -28,27 +28,54 @@ Not included (planned as separate packages): the larger toolkit of Windows skill
 ## Requirements
 
 - Windows 10/11
-- Python **3.11-3.13** from python.org (not the Microsoft Store build)
-- A microphone and speakers for voice use; a [Vosk](https://alphacephei.com/vosk/models) model unpacked into `model/`
+- Python **3.13** from python.org (not the Microsoft Store build). Older 3.11-3.12 should work; newer versions may lack wheels for `pygame`.
+- A microphone and speakers for voice use
+- A [Vosk](https://alphacephei.com/vosk/models) speech model (not included, see step 5 below)
 
-## Quick start
+## Install and first run
 
-```bat
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-copy examples\skills_enabled.example.json skills_enabled.json
-python skills_manifest.py --lock
-python tests\test_phrases.py
-```
+Tested on a clean Windows machine: wake word, command recognition and a spoken reply.
 
-`test_phrases.py` should end with `ИТОГ: ВСЁ ХОРОШО` (all good); in the core-only build it reports that some phrases for absent skills were skipped.
+1. **Get the code.** Click *Code -> Download ZIP* and unpack it (or `git clone`). Open a console in that folder.
+2. **Create the environment and install the core packages:**
+   ```bat
+   py -3.13 -m venv venv
+   venv\Scripts\python.exe -m pip install --no-cache-dir -r requirements.txt
+   ```
+3. **Create your config from the examples:**
+   ```bat
+   copy examples\skills_enabled.example.json skills_enabled.json
+   copy apps_config.example.json apps_config.json
+   ```
+   `skills_enabled.json` is required (the core refuses to start without a skill list). `apps_config.json` is optional (paths of external programs such as Chrome or Telegram).
+4. **Check the core without voice:**
+   ```bat
+   venv\Scripts\python.exe tests\test_phrases.py
+   ```
+   It should end with `ИТОГ: ВСЁ ХОРОШО` ("all good"). In the core-only build it reports that some phrases for absent skills were skipped.
+5. **Add a speech model.** Download a Russian Vosk model (the small one is enough, about 50 MB) from the Vosk models page and unpack it so that `am`, `conf`, `graph` and `ivector` lie **directly** inside the `model` folder next to `main.py` (not in a nested sub-folder).
+6. **Run:**
+   ```bat
+   venv\Scripts\python.exe main.py
+   ```
+   Say "Джарвис", then for example "который час" or "какое сегодня число".
 
-Optional packages (system control, OCR, semantic search, Piper voice, Telegram voice messages) are listed in `requirements-extras.txt`.
+Optional: `python skills_manifest.py --lock` pins the hashes of your skills (recommended once your skill set is final). Extra packages (system control, OCR, semantic search, Piper voice, Telegram voice messages, global hotkey) are listed in `requirements-extras.txt`.
 
-Voice mode (needs a Vosk model in `model/` and an audio device; not yet tested end-to-end on a clean machine): `python main.py`.
+### Troubleshooting
 
-Optional configuration: copy `examples/macros.example.json` to `macros.json`, `examples/scenarios.example.json` to `scenarios.json`, and `apps_config.example.json` to `apps_config.json` (paths of external programs).
+| Message | Meaning / fix |
+|---|---|
+| `Folder 'model' does not contain model files` | The Vosk model is missing or nested one level too deep. Run from the repository folder and check that `model\am` exists. |
+| `не прочитать ...skills_enabled.json` | Step 3 was skipped: copy `examples\skills_enabled.example.json` to `skills_enabled.json`. |
+| `нет файлов: seichas, 22, ...` | Expected. Pre-recorded voice fragments are not included, so such phrases are read by the Windows voice (`pyttsx3`). |
+| `горячая клавиша недоступна ... keyboard` | Optional: `pip install keyboard` enables the push-to-talk hotkey. |
+| `No module named 'tg_control'`, `[диспетчер] модуль недоступен` | Optional modules that are not part of the core; safe to ignore. |
+| `pygame` fails to build | Use Python 3.13 (no wheel for newer versions yet). |
+| Files disappear or become empty after unpacking | Antivirus quarantine: add the folder to exclusions and unpack again. |
+| `pip` cache permission error | Add `--no-cache-dir`. |
+
+Optional configuration: copy `examples/macros.example.json` to `macros.json` and `examples/scenarios.example.json` to `scenarios.json`.
 
 ## Extending
 
@@ -95,4 +122,4 @@ Tony Kiran, independent AI systems architect. Questions and bug reports: GitHub 
 
 ## По-русски (кратко)
 
-Jarvis Local Shell - локальный голосовой ассистент для Windows, работающий полностью офлайн. Главный принцип: модель ничего не исполняет. Распознавание речи (Vosk) ведёт к действиям из белого списка, навыки проверяются по хешам и откатываются, опасные действия требуют подтверждения. Макросы, сценарии и сайты задаются JSON и добавляются через `jarvis_cfg.py`. Это Alpha: ядро запускается на чистом Windows, голосовой ввод и вывод на новой машине ещё не проверены. Подробная справка по командам: `README_КОМАНДЫ.md`, архитектура: `AGENTS.md`.
+Jarvis Local Shell - локальный голосовой ассистент для Windows, работающий полностью офлайн. Главный принцип: модель ничего не исполняет. Распознавание речи (Vosk) ведёт к действиям из белого списка, навыки проверяются по хешам и откатываются, опасные действия требуют подтверждения. Макросы, сценарии и сайты задаются JSON и добавляются через `jarvis_cfg.py`. Это Alpha: ядро запускается на чистом Windows, голосовой ввод и ответ проверены на одной чистой машине, возможны шероховатости. Установка: раздел «Install and first run» (модель Vosk нужно скачать отдельно). Подробная справка по командам: `README_КОМАНДЫ.md`, архитектура: `AGENTS.md`.

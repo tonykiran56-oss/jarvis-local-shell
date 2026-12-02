@@ -227,23 +227,42 @@ _engine = None
 
 
 def _local_voice(text: str) -> None:
-    global _engine
+    """Голос Windows (SAPI) напрямую: новый объект на каждую фразу, COM в потоке, прерывание по _cancel.
+    pyttsx3 на Windows замолкает после первой фразы, поэтому он здесь не используется."""
     try:
-        if _engine is None:
-            import pyttsx3
-            _engine = pyttsx3.init()
-            _engine.setProperty("rate", 175)
-            for v in _engine.getProperty("voices"):
-                s = (v.id + " " + v.name).lower()
-                if any(k in s for k in ("russian", "ru-ru", "ru_ru", "irina", "pavel")):
-                    _engine.setProperty("voice", v.id)
-                    break
-            else:
-                print("Внимание: русский голос Windows не найден.")
-        _engine.say(text)
-        _engine.runAndWait()
+        import pythoncom
+        import win32com.client
+    except ImportError as e:
+        print("Озвучка Windows недоступна (нужен pywin32):", repr(e))
+        return
+    try:
+        pythoncom.CoInitialize()
+    except Exception:
+        pass
+    v = None
+    try:
+        v = win32com.client.Dispatch("SAPI.SpVoice")
+        for tok in v.GetVoices():
+            s = (tok.Id + " " + tok.GetDescription()).lower()
+            if any(k in s for k in ("russian", "ru-ru", "ru_ru", "irina", "pavel")):
+                v.Voice = tok
+                break
+        else:
+            print("Внимание: русский голос Windows не найден.")
+        v.Rate = 1
+        v.Speak(text, 1)                  # асинхронно
+        while not v.WaitUntilDone(50):
+            if _cancel.is_set():
+                v.Speak("", 3)            # прервать речь
+                break
     except Exception as e:
         print("Озвучка Windows недоступна:", repr(e))
+    finally:
+        v = None
+        try:
+            pythoncom.CoUninitialize()
+        except Exception:
+            pass
 
 
 _piper = None

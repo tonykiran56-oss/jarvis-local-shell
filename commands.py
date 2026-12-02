@@ -279,7 +279,10 @@ def open_in_chrome(url):
         return False
 #========================== web search ===============================
 def _web_tg_send(t):
-    import tg_control
+    try:
+        import tg_control
+    except ImportError:
+        return
     tg_control.send(t)   # <- имя вашей функции отправки в свой chat id
 
 def act_web_search(text):
@@ -1265,8 +1268,8 @@ def start_reminders():
     # --- телеграм ---
     try:
         import tg_control
+        tg_control.start()
     except ImportError:
-        return
-    tg_control.send(t)
+        pass
     
    
