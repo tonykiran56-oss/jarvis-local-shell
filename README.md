@@ -58,7 +58,17 @@ Tested on a clean Windows machine: wake word, command recognition and a spoken r
    ```bat
    venv\Scripts\python.exe main.py
    ```
-   Say "Джарвис", then for example "который час" or "какое сегодня число".
+   Say the wake word "ассистент" (or "помощник"), then for example "который час" or "какое сегодня число".
+
+### Changing the wake word
+
+The wake words are the `wake_words` setting: a comma-separated list, the first one is the main name. Create `settings.json` next to `main.py` (UTF-8) and restart:
+
+```json
+{"wake_words": "компьютер, ты тут"}
+```
+
+Pick a word the small Vosk model recognises reliably and that you do not say in everyday talk (a common word such as "компьютер" may trigger by accident). Check what the recogniser heard in the `Услышал: ...` lines of the console.
 
 Optional: `python skills_manifest.py --lock` pins the hashes of your skills (recommended once your skill set is final). Extra packages (system control, OCR, semantic search, Piper voice, Telegram voice messages, global hotkey) are listed in `requirements-extras.txt`.
 
