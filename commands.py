@@ -179,7 +179,20 @@ MEALS = {
 }
 
 SESSION_SECONDS = 120
-WAKE_PHRASES = ["джарвис", "джарви", "джорвис", "джорви", "ты тут", "ты здесь", "ты спишь"]
+_WAKE_DEFAULT = ["джарвис", "джарви", "джорвис", "джорви", "ты тут", "ты здесь", "ты спишь"]
+def _load_wake_words():
+    """Слова пробуждения из settings.json (ключ wake_words, через запятую). При любой ошибке: значения по умолчанию."""
+    try:
+        import settings as _st
+        raw = _st.get("wake_words")
+        words = [w.strip().lower() for w in str(raw).split(",") if w.strip()]
+        return words or list(_WAKE_DEFAULT)
+    except Exception:
+        return list(_WAKE_DEFAULT)
+
+
+WAKE_PHRASES = _load_wake_words()   # WAKE_PHRASES[0] = основное имя
+
 SMART_MIN_WORDS = 3
 SMART_LONG_WORDS = 6
 

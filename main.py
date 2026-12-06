@@ -7,7 +7,7 @@ import sounddevice as sd
 import numpy as np
 from vosk import Model, KaldiRecognizer, SetLogLevel
 
-from commands import handle, start_reminders, act_interrupt, INTERRUPT_WORDS
+from commands import handle, start_reminders, act_interrupt, INTERRUPT_WORDS, WAKE_PHRASES
 from jarvis_audio import say_file, is_speaking
 try:
     from jarvis_audio import is_echo
@@ -179,7 +179,7 @@ def main():
     start_reminders()
     import planner
     from jarvis_audio import say_text
-    planner.start(lambda text: handle("джарвис " + text), say=say_text)
+    planner.start(lambda text: handle(WAKE_PHRASES[0] + " " + text), say=say_text)
     hwctl.startup()
 
     # --- телеграм (модуль не входит в ядро) ---
@@ -191,7 +191,7 @@ def main():
     textbridge.start()
     try:
         import phone_queue  # команды с телефона (по умолчанию выключено: phone.json)
-        phone_queue.start(lambda text: worker.submit("джарвис " + text, "телефон"))
+        phone_queue.start(lambda text: worker.submit(WAKE_PHRASES[0] + " " + text, "телефон"))
     except ImportError:
         pass
     except Exception as e:
