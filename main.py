@@ -1,4 +1,5 @@
 import json
+import os
 import queue
 import threading
 import time
@@ -35,7 +36,16 @@ try:
     MIC_NAME = settings.get("mic_name") or "USB"
 except Exception:
     MIC_NAME = "USB"
-MODEL_PATH = "model"
+def _model_path():
+    try:
+        import settings as _st
+        lang = str(_st.get("language") or "ru").strip().lower()
+    except Exception:
+        lang = "ru"
+    if lang != "ru" and os.path.isdir("model_" + lang):
+        return "model_" + lang
+    return "model"
+MODEL_PATH = _model_path()
 SetLogLevel(-1)
 audio_q = queue.Queue()
 STALL_SEC = 6          # столько секунд поток микрофона может молчать, потом сторож перезапускает его

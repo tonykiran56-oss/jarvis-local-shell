@@ -1,0 +1,2995 @@
+{
+ "selftest": [
+  {
+   "kind": "any",
+   "kw": [
+    "self-test",
+    "selftest",
+    "self test",
+    "run self check",
+    "check yourself"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "check",
+    "system"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "check",
+    "skills"
+   ]
+  }
+ ],
+ "cluster_ask": [
+  {
+   "kind": "any",
+   "kw": [
+    "ask cluster",
+    "ask the cluster",
+    "cluster question"
+   ]
+  }
+ ],
+ "cluster_status": [
+  {
+   "kind": "all",
+   "kw": [
+    "cluster",
+    "status"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "cluster",
+    "state"
+   ]
+  }
+ ],
+ "cluster_unload": [
+  {
+   "kind": "all",
+   "kw": [
+    "cluster",
+    "unload"
+   ]
+  }
+ ],
+ "cluster_off": [
+  {
+   "kind": "all",
+   "kw": [
+    "cluster",
+    "off"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "cluster",
+    "disable"
+   ]
+  }
+ ],
+ "cluster_on": [
+  {
+   "kind": "all",
+   "kw": [
+    "cluster",
+    "on"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "cluster",
+    "enable"
+   ]
+  }
+ ],
+ "graph": [
+  {
+   "kind": "any",
+   "kw": [
+    "show load",
+    "load graph",
+    "show graph",
+    "system load"
+   ]
+  }
+ ],
+ "busy": [
+  {
+   "kind": "any",
+   "kw": [
+    "what is busy",
+    "what's busy",
+    "whats busy",
+    "what are you doing",
+    "what are you busy with"
+   ]
+  }
+ ],
+ "slow": [
+  {
+   "kind": "any",
+   "kw": [
+    "what was slow",
+    "what lagged",
+    "what froze",
+    "slow operations",
+    "why did it freeze",
+    "why is it slow"
+   ]
+  }
+ ],
+ "bar_on": [
+  {
+   "kind": "all",
+   "kw": [
+    "turn on",
+    "status bar"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "show",
+    "status bar"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "enable",
+    "status bar"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "turn on",
+    "ticker"
+   ]
+  }
+ ],
+ "bar_off": [
+  {
+   "kind": "all",
+   "kw": [
+    "turn off",
+    "status bar"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "hide",
+    "status bar"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "disable",
+    "status bar"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "turn off",
+    "ticker"
+   ]
+  }
+ ],
+ "gpu_on": [
+  {
+   "kind": "all",
+   "kw": [
+    "acceleration",
+    "on"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "gpu",
+    "on"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "gpu",
+    "enable"
+   ]
+  }
+ ],
+ "gpu_off": [
+  {
+   "kind": "all",
+   "kw": [
+    "acceleration",
+    "off"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "gpu",
+    "off"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "gpu",
+    "disable"
+   ]
+  }
+ ],
+ "gpu_status": [
+  {
+   "kind": "all",
+   "kw": [
+    "acceleration",
+    "status"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "gpu",
+    "status"
+   ]
+  }
+ ],
+ "disp_on": [
+  {
+   "kind": "all",
+   "kw": [
+    "dispatcher",
+    "on"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "dispatcher",
+    "enable"
+   ]
+  }
+ ],
+ "disp_off": [
+  {
+   "kind": "all",
+   "kw": [
+    "dispatcher",
+    "off"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "dispatcher",
+    "disable"
+   ]
+  }
+ ],
+ "disp_status": [
+  {
+   "kind": "all",
+   "kw": [
+    "dispatcher",
+    "status"
+   ]
+  }
+ ],
+ "ocr_important": [
+  {
+   "kind": "any",
+   "kw": [
+    "important on screen",
+    "what is important on screen",
+    "what's important on screen",
+    "important on the screen"
+   ]
+  }
+ ],
+ "ocr_find": [
+  {
+   "kind": "any",
+   "kw": [
+    "find text",
+    "find the text",
+    "find label"
+   ]
+  }
+ ],
+ "click_confirm": [
+  {
+   "kind": "any",
+   "kw": [
+    "confirm click",
+    "confirm the click",
+    "i confirm click"
+   ]
+  }
+ ],
+ "click_cancel": [
+  {
+   "kind": "any",
+   "kw": [
+    "cancel click",
+    "cancel the click"
+   ]
+  }
+ ],
+ "click": [
+  {
+   "kind": "any",
+   "kw": [
+    "=click"
+   ]
+  }
+ ],
+ "uia_important": [
+  {
+   "kind": "any",
+   "kw": [
+    "important in window",
+    "important in the window",
+    "what is important in the window",
+    "what's important in the window"
+   ]
+  }
+ ],
+ "uia_window": [
+  {
+   "kind": "any",
+   "kw": [
+    "what is in the window",
+    "what's in the window",
+    "read the window",
+    "read window",
+    "describe the window",
+    "describe window"
+   ]
+  }
+ ],
+ "uia_find": [
+  {
+   "kind": "any",
+   "kw": [
+    "find in window",
+    "find in the window",
+    "find on screen",
+    "find on the screen",
+    "show in window"
+   ]
+  }
+ ],
+ "look": [
+  {
+   "kind": "any",
+   "kw": [
+    "right here",
+    "what is here",
+    "what's here",
+    "where is this",
+    "show me where",
+    "point to",
+    "look here",
+    "look at this",
+    "what do i press",
+    "what should i press"
+   ]
+  }
+ ],
+ "vlm_status": [
+  {
+   "kind": "all",
+   "kw": [
+    "screen",
+    "analysis",
+    "status"
+   ]
+  }
+ ],
+ "vlm_on": [
+  {
+   "kind": "all",
+   "kw": [
+    "enable",
+    "screen",
+    "analysis"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "turn on",
+    "screen",
+    "analysis"
+   ]
+  }
+ ],
+ "vlm_off": [
+  {
+   "kind": "all",
+   "kw": [
+    "disable",
+    "screen",
+    "analysis"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "turn off",
+    "screen",
+    "analysis"
+   ]
+  }
+ ],
+ "describe_screen": [
+  {
+   "kind": "any",
+   "kw": [
+    "describe the screen",
+    "describe screen",
+    "what do you see",
+    "what do i have open",
+    "what's open",
+    "what is open"
+   ]
+  }
+ ],
+ "remember_this": [
+  {
+   "kind": "any",
+   "kw": [
+    "remember this",
+    "remember the answer",
+    "remember what you said"
+   ]
+  }
+ ],
+ "note_this": [
+  {
+   "kind": "any",
+   "kw": [
+    "note this",
+    "write this down",
+    "add this to notes",
+    "save this as a note",
+    "note the answer"
+   ]
+  }
+ ],
+ "remind_this": [
+  {
+   "kind": "all",
+   "kw": [
+    "remind",
+    "about this"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "remind",
+    "about that"
+   ]
+  }
+ ],
+ "remind_text": [
+  {
+   "kind": "any",
+   "kw": [
+    "remind me in",
+    "remind me at",
+    "remind me to"
+   ]
+  }
+ ],
+ "repeat_action": [
+  {
+   "kind": "any",
+   "kw": [
+    "same again",
+    "do it again",
+    "repeat the action",
+    "repeat that action",
+    "do the same"
+   ]
+  }
+ ],
+ "what_talked": [
+  {
+   "kind": "any",
+   "kw": [
+    "what did we talk about",
+    "what were we talking about",
+    "what we talked about"
+   ]
+  }
+ ],
+ "day_plan": [
+  {
+   "kind": "any",
+   "kw": [
+    "what do i have today",
+    "plan for today",
+    "today's plan",
+    "my plan for today",
+    "what's on today",
+    "what is on today",
+    "agenda"
+   ]
+  }
+ ],
+ "more": [
+  {
+   "kind": "any",
+   "kw": [
+    "=more",
+    "=details",
+    "in more detail",
+    "tell me more",
+    "elaborate"
+   ]
+  }
+ ],
+ "delete_done_notes": [
+  {
+   "kind": "all",
+   "kw": [
+    "delete",
+    "completed",
+    "notes"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "clear",
+    "completed",
+    "notes"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "delete",
+    "done",
+    "notes"
+   ]
+  }
+ ],
+ "delete_all_notes": [
+  {
+   "kind": "all",
+   "kw": [
+    "delete",
+    "all",
+    "notes"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "clear",
+    "all",
+    "notes"
+   ]
+  }
+ ],
+ "delete_stale_plans": [
+  {
+   "kind": "all",
+   "kw": [
+    "delete",
+    "overdue",
+    "plan"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "clear",
+    "overdue",
+    "plan"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "delete",
+    "completed",
+    "plan"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "clear",
+    "completed",
+    "plan"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "delete",
+    "overdue",
+    "reminders"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "clear",
+    "overdue",
+    "reminders"
+   ]
+  }
+ ],
+ "note_delete": [
+  {
+   "kind": "all",
+   "kw": [
+    "delete",
+    "note"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "remove",
+    "note"
+   ]
+  }
+ ],
+ "plan_delete": [
+  {
+   "kind": "all",
+   "kw": [
+    "delete",
+    "plan"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "delete",
+    "reminder"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "remove",
+    "reminder"
+   ]
+  }
+ ],
+ "note_done": [
+  {
+   "kind": "any",
+   "kw": [
+    "note is done",
+    "note done",
+    "note completed",
+    "mark note",
+    "mark the note"
+   ]
+  }
+ ],
+ "notes_numbered": [
+  {
+   "kind": "any",
+   "kw": [
+    "notes by number",
+    "number the notes",
+    "numbered notes",
+    "note numbers"
+   ]
+  }
+ ],
+ "plans_numbered": [
+  {
+   "kind": "any",
+   "kw": [
+    "plans by number",
+    "number the plans",
+    "number the reminders",
+    "list of reminders",
+    "list reminders",
+    "numbered plans"
+   ]
+  }
+ ],
+ "undo": [
+  {
+   "kind": "any",
+   "kw": [
+    "restore deleted",
+    "undo delete",
+    "restore the note",
+    "restore note",
+    "restore the reminder",
+    "restore reminder",
+    "bring back the note",
+    "bring back deleted"
+   ]
+  }
+ ],
+ "about": [
+  {
+   "kind": "any",
+   "kw": [
+    "what do i have on",
+    "what do i have about",
+    "what do we have on",
+    "what do we have about",
+    "what is there on",
+    "find in my",
+    "what did i"
+   ]
+  }
+ ],
+ "memory_review_quiet": [
+  {
+   "kind": "any",
+   "kw": [
+    "night memory review",
+    "nightly memory review"
+   ]
+  }
+ ],
+ "memory_morning": [
+  {
+   "kind": "any",
+   "kw": [
+    "morning memory summary",
+    "morning memory digest"
+   ]
+  }
+ ],
+ "memory_apply": [
+  {
+   "kind": "any",
+   "kw": [
+    "apply memory review",
+    "remove memory duplicates",
+    "delete memory duplicates"
+   ]
+  }
+ ],
+ "memory_undo": [
+  {
+   "kind": "any",
+   "kw": [
+    "cancel memory review",
+    "undo memory review"
+   ]
+  }
+ ],
+ "memory_review": [
+  {
+   "kind": "any",
+   "kw": [
+    "memory review",
+    "check memory for duplicates"
+   ]
+  }
+ ],
+ "memory_status": [
+  {
+   "kind": "any",
+   "kw": [
+    "memory status",
+    "memory suggestions",
+    "what about memory"
+   ]
+  }
+ ],
+ "snooze": [
+  {
+   "kind": "all",
+   "kw": [
+    "snooze",
+    "remind"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "postpone",
+    "remind"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "don't",
+    "remind"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "dont",
+    "remind"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "pause",
+    "reminders"
+   ]
+  }
+ ],
+ "reminders_on": [
+  {
+   "kind": "all",
+   "kw": [
+    "turn on",
+    "reminders"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "enable",
+    "reminders"
+   ]
+  }
+ ],
+ "reminders_off": [
+  {
+   "kind": "all",
+   "kw": [
+    "turn off",
+    "reminders"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "disable",
+    "reminders"
+   ]
+  }
+ ],
+ "reminders_status": [
+  {
+   "kind": "all",
+   "kw": [
+    "reminders",
+    "status"
+   ]
+  }
+ ],
+ "ack_water": [
+  {
+   "kind": "any",
+   "kw": [
+    "i drank",
+    "had some water",
+    "i had water",
+    "drank a glass"
+   ]
+  }
+ ],
+ "ack_stretch": [
+  {
+   "kind": "any",
+   "kw": [
+    "i stretched",
+    "i got up",
+    "stretched"
+   ]
+  }
+ ],
+ "ack_eyes": [
+  {
+   "kind": "all",
+   "kw": [
+    "eyes",
+    "rested"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "rested",
+    "eyes"
+   ]
+  }
+ ],
+ "ack_walk": [
+  {
+   "kind": "any",
+   "kw": [
+    "i went for a walk",
+    "i took a walk",
+    "i ran",
+    "back from a walk",
+    "got back from a walk"
+   ]
+  }
+ ],
+ "mail_subjects": [
+  {
+   "kind": "all",
+   "kw": [
+    "subject",
+    "mail"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "subjects",
+    "emails"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "subjects",
+    "mail"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "subject",
+    "email"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "what",
+    "emails",
+    "about"
+   ]
+  }
+ ],
+ "mail_senders": [
+  {
+   "kind": "all",
+   "kw": [
+    "who",
+    "emails"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "who",
+    "mail"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "who",
+    "wrote"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "who",
+    "writing"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "senders"
+   ]
+  }
+ ],
+ "mail_count": [
+  {
+   "kind": "all",
+   "kw": [
+    "new",
+    "mail"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "new",
+    "email"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "how many",
+    "email"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "how many",
+    "mail"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "important",
+    "email"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "any",
+    "email"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "check",
+    "mail"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "check",
+    "email"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "unread"
+   ]
+  }
+ ],
+ "mic_on": [
+  {
+   "kind": "all",
+   "kw": [
+    "microphone",
+    "on"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "microphone",
+    "unmute"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "mic",
+    "on"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "mic",
+    "unmute"
+   ]
+  }
+ ],
+ "mic_off": [
+  {
+   "kind": "all",
+   "kw": [
+    "microphone",
+    "off"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "microphone",
+    "mute"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "mic",
+    "off"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "mic",
+    "mute"
+   ]
+  }
+ ],
+ "brightness": [
+  {
+   "kind": "any",
+   "kw": [
+    "brightness",
+    "brighter",
+    "dimmer",
+    "darker"
+   ]
+  }
+ ],
+ "kill_process": [
+  {
+   "kind": "all",
+   "kw": [
+    "close",
+    "process"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "kill",
+    "process"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "end",
+    "process"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "terminate",
+    "process"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "kill",
+    "program"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "stop",
+    "process"
+   ]
+  }
+ ],
+ "set_priority": [
+  {
+   "kind": "any",
+   "kw": [
+    "priority"
+   ]
+  }
+ ],
+ "top_cpu": [
+  {
+   "kind": "any",
+   "kw": [
+    "what is using the cpu",
+    "what's using the cpu",
+    "what is loading the processor",
+    "what loads the cpu",
+    "what is eating cpu",
+    "what's slowing",
+    "what is slowing"
+   ]
+  }
+ ],
+ "top_mem": [
+  {
+   "kind": "any",
+   "kw": [
+    "what is using memory",
+    "what's using memory",
+    "what eats memory",
+    "what is eating memory",
+    "what takes memory",
+    "what is using ram"
+   ]
+  }
+ ],
+ "scan_procs": [
+  {
+   "kind": "any",
+   "kw": [
+    "check processes",
+    "scan processes",
+    "process check",
+    "suspicious processes",
+    "processes from temp"
+   ]
+  }
+ ],
+ "topmost_off": [
+  {
+   "kind": "all",
+   "kw": [
+    "on top",
+    "remove"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "on top",
+    "off"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "on top",
+    "cancel"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "on top",
+    "disable"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "always on top",
+    "off"
+   ]
+  }
+ ],
+ "topmost_on": [
+  {
+   "kind": "all",
+   "kw": [
+    "on top",
+    "keep"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "on top",
+    "always"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "on top",
+    "make"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "pin",
+    "window"
+   ]
+  }
+ ],
+ "maximize": [
+  {
+   "kind": "all",
+   "kw": [
+    "maximize",
+    "window"
+   ]
+  },
+  {
+   "kind": "any",
+   "kw": [
+    "maximize"
+   ]
+  }
+ ],
+ "restore": [
+  {
+   "kind": "all",
+   "kw": [
+    "restore",
+    "window"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "restore",
+    "size"
+   ]
+  }
+ ],
+ "alt_tab": [
+  {
+   "kind": "any",
+   "kw": [
+    "switch window",
+    "next window",
+    "change window",
+    "alt tab",
+    "alt-tab"
+   ]
+  }
+ ],
+ "switch_to": [
+  {
+   "kind": "all",
+   "kw": [
+    "switch",
+    "to"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "show",
+    "window"
+   ]
+  }
+ ],
+ "snap_left": [
+  {
+   "kind": "all",
+   "kw": [
+    "window",
+    "left"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "snap",
+    "left"
+   ]
+  }
+ ],
+ "snap_right": [
+  {
+   "kind": "all",
+   "kw": [
+    "window",
+    "right"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "snap",
+    "right"
+   ]
+  }
+ ],
+ "next_monitor": [
+  {
+   "kind": "any",
+   "kw": [
+    "to the second monitor",
+    "to the other monitor",
+    "to second monitor",
+    "move window",
+    "move the window"
+   ]
+  }
+ ],
+ "site_search": [
+  {
+   "kind": "all",
+   "kw": [
+    "search",
+    "youtube"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "search",
+    "google"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "find",
+    "youtube"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "find",
+    "google"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "look up",
+    "google"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "look up",
+    "youtube"
+   ]
+  }
+ ],
+ "open_site": [
+  {
+   "kind": "all",
+   "kw": [
+    "open",
+    "site"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "open",
+    "website"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "navigate",
+    "to"
+   ]
+  }
+ ],
+ "new_tab": [
+  {
+   "kind": "all",
+   "kw": [
+    "new",
+    "tab"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "open",
+    "tab"
+   ]
+  }
+ ],
+ "close_tab": [
+  {
+   "kind": "all",
+   "kw": [
+    "close",
+    "tab"
+   ]
+  }
+ ],
+ "next_tab": [
+  {
+   "kind": "all",
+   "kw": [
+    "next",
+    "tab"
+   ]
+  }
+ ],
+ "prev_tab": [
+  {
+   "kind": "all",
+   "kw": [
+    "previous",
+    "tab"
+   ]
+  }
+ ],
+ "reopen_tab": [
+  {
+   "kind": "all",
+   "kw": [
+    "restore",
+    "tab"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "reopen",
+    "tab"
+   ]
+  }
+ ],
+ "reload": [
+  {
+   "kind": "all",
+   "kw": [
+    "reload",
+    "page"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "refresh",
+    "page"
+   ]
+  }
+ ],
+ "back": [
+  {
+   "kind": "all",
+   "kw": [
+    "page",
+    "back"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "go back"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "previous",
+    "page"
+   ]
+  }
+ ],
+ "tab_title": [
+  {
+   "kind": "all",
+   "kw": [
+    "which",
+    "tab"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "what",
+    "tab"
+   ]
+  },
+  {
+   "kind": "any",
+   "kw": [
+    "page title",
+    "what page is open"
+   ]
+  }
+ ],
+ "paranoia_off": [
+  {
+   "kind": "all",
+   "kw": [
+    "paranoia",
+    "end"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "paranoia",
+    "off"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "paranoia",
+    "disable"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "paranoia",
+    "cancel"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "paranoia",
+    "remove"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "paranoia",
+    "stop"
+   ]
+  }
+ ],
+ "paranoia_on": [
+  {
+   "kind": "any",
+   "kw": [
+    "paranoia",
+    "paranoid"
+   ]
+  }
+ ],
+ "lock": [
+  {
+   "kind": "any",
+   "kw": [
+    "lock the computer",
+    "lock computer",
+    "lock screen",
+    "lock it",
+    "=lock"
+   ]
+  }
+ ],
+ "scenario_go_sleep": [
+  {
+   "kind": "any",
+   "kw": [
+    "goodnight scenario",
+    "good night scenario",
+    "run sleep scenario",
+    "start sleep scenario"
+   ]
+  }
+ ],
+ "sleep": [
+  {
+   "kind": "any",
+   "kw": [
+    "sleep mode",
+    "go to sleep",
+    "put to sleep",
+    "hibernate"
+   ]
+  }
+ ],
+ "monitor_off": [
+  {
+   "kind": "any",
+   "kw": [
+    "turn off the monitor",
+    "turn off monitor",
+    "turn off the screen",
+    "turn off screen",
+    "screen off",
+    "monitor off"
+   ]
+  }
+ ],
+ "audio_list": [
+  {
+   "kind": "all",
+   "kw": [
+    "audio",
+    "devices"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "sound",
+    "devices"
+   ]
+  }
+ ],
+ "audio_headphones": [
+  {
+   "kind": "any",
+   "kw": [
+    "headphones"
+   ]
+  }
+ ],
+ "audio_speakers": [
+  {
+   "kind": "any",
+   "kw": [
+    "speakers"
+   ]
+  }
+ ],
+ "audio_monitor": [
+  {
+   "kind": "all",
+   "kw": [
+    "sound",
+    "monitor"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "audio",
+    "monitor"
+   ]
+  }
+ ],
+ "macro_gaming_mode": [
+  {
+   "kind": "any",
+   "kw": [
+    "gaming mode on",
+    "enable gaming mode",
+    "turn on gaming mode",
+    "launch steam",
+    "start steam",
+    "time to play",
+    "game time"
+   ]
+  }
+ ],
+ "macro_normal_mode": [
+  {
+   "kind": "any",
+   "kw": [
+    "gaming mode off",
+    "disable gaming mode",
+    "turn off gaming mode",
+    "normal power mode",
+    "power mode normal",
+    "balanced mode",
+    "balanced power"
+   ]
+  }
+ ],
+ "scenario_resume": [
+  {
+   "kind": "any",
+   "kw": [
+    "continue scenario",
+    "confirm step",
+    "scenario next",
+    "next step"
+   ]
+  }
+ ],
+ "scenario_cancel": [
+  {
+   "kind": "any",
+   "kw": [
+    "cancel scenario",
+    "stop scenario",
+    "abort scenario"
+   ]
+  }
+ ],
+ "scenario_list": [
+  {
+   "kind": "any",
+   "kw": [
+    "which scenarios",
+    "list scenarios",
+    "list of scenarios",
+    "what scenarios"
+   ]
+  }
+ ],
+ "scenario_evening_check": [
+  {
+   "kind": "any",
+   "kw": [
+    "evening check",
+    "run evening check",
+    "do the evening check"
+   ]
+  }
+ ],
+ "sys_fans": [
+  {
+   "kind": "any",
+   "kw": [
+    "fan",
+    "fans",
+    "cooler",
+    "rpm"
+   ]
+  }
+ ],
+ "sys_temperature": [
+  {
+   "kind": "any",
+   "kw": [
+    "temperature",
+    "temp",
+    "overheat",
+    "overheating",
+    "too hot"
+   ]
+  }
+ ],
+ "sys_diagnostics": [
+  {
+   "kind": "any",
+   "kw": [
+    "diagnostic",
+    "computer status",
+    "computer state"
+   ]
+  }
+ ],
+ "sys_load": [
+  {
+   "kind": "any",
+   "kw": [
+    "load",
+    "cpu usage",
+    "usage"
+   ]
+  }
+ ],
+ "sys_disks": [
+  {
+   "kind": "all",
+   "kw": [
+    "free",
+    "space"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "disk",
+    "space"
+   ]
+  },
+  {
+   "kind": "any",
+   "kw": [
+    "how much space",
+    "disk space",
+    "free space"
+   ]
+  }
+ ],
+ "sys_ip": [
+  {
+   "kind": "any",
+   "kw": [
+    "ip address",
+    "my ip",
+    "network address"
+   ]
+  }
+ ],
+ "sys_uptime": [
+  {
+   "kind": "any",
+   "kw": [
+    "uptime",
+    "how long has it been running",
+    "how long running",
+    "running time"
+   ]
+  }
+ ],
+ "sys_top": [
+  {
+   "kind": "any",
+   "kw": [
+    "top processes"
+   ]
+  }
+ ],
+ "open_settings": [
+  {
+   "kind": "any",
+   "kw": [
+    "settings",
+    "open settings"
+   ]
+  }
+ ],
+ "code_on": [
+  {
+   "kind": "any",
+   "kw": [
+    "code mode",
+    "enable code",
+    "turn on code",
+    "coding mode"
+   ]
+  }
+ ],
+ "code_off": [
+  {
+   "kind": "all",
+   "kw": [
+    "disable",
+    "code"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "turn off",
+    "code"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "exit",
+    "code"
+   ]
+  }
+ ],
+ "find_file": [
+  {
+   "kind": "any",
+   "kw": [
+    "find file",
+    "find a file",
+    "search for file",
+    "search file",
+    "where is the file"
+   ]
+  }
+ ],
+ "open_found": [
+  {
+   "kind": "all",
+   "kw": [
+    "open",
+    "found"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "open",
+    "file"
+   ]
+  }
+ ],
+ "deep": [
+  {
+   "kind": "all",
+   "kw": [
+    "think",
+    "deeper"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "think",
+    "harder"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "think",
+    "carefully"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "think",
+    "thoroughly"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "think",
+    "better"
+   ]
+  }
+ ],
+ "recall": [
+  {
+   "kind": "any",
+   "kw": [
+    "what do you remember",
+    "recall",
+    "memory"
+   ]
+  }
+ ],
+ "remember": [
+  {
+   "kind": "any",
+   "kw": [
+    "remember",
+    "=remember"
+   ]
+  }
+ ],
+ "read_notes": [
+  {
+   "kind": "any",
+   "kw": [
+    "read notes",
+    "read my notes",
+    "my notes"
+   ]
+  }
+ ],
+ "notepad": [
+  {
+   "kind": "any",
+   "kw": [
+    "notepad"
+   ]
+  }
+ ],
+ "note": [
+  {
+   "kind": "any",
+   "kw": [
+    "note",
+    "write down"
+   ]
+  }
+ ],
+ "read_digest": [
+  {
+   "kind": "any",
+   "kw": [
+    "digest",
+    "summary",
+    "what's new",
+    "what is new",
+    "news summary"
+   ]
+  }
+ ],
+ "status": [
+  {
+   "kind": "any",
+   "kw": [
+    "=status",
+    "system status"
+   ]
+  }
+ ],
+ "cancel_timer": [
+  {
+   "kind": "any",
+   "kw": [
+    "cancel timer",
+    "cancel the timer",
+    "stop timer",
+    "stop the timer",
+    "turn off timer",
+    "timer off"
+   ]
+  }
+ ],
+ "timer": [
+  {
+   "kind": "any",
+   "kw": [
+    "timer"
+   ]
+  }
+ ],
+ "alarm": [
+  {
+   "kind": "any",
+   "kw": [
+    "alarm",
+    "wake me",
+    "wake me up"
+   ]
+  }
+ ],
+ "shutdown_cancel": [
+  {
+   "kind": "any",
+   "kw": [
+    "cancel shutdown",
+    "abort shutdown",
+    "cancel the shutdown"
+   ]
+  }
+ ],
+ "shutdown_pc": [
+  {
+   "kind": "any",
+   "kw": [
+    "shut down",
+    "=shutdown",
+    "power off",
+    "turn off the computer",
+    "turn off computer",
+    "turn off the pc",
+    "turn off pc"
+   ]
+  }
+ ],
+ "smart_off": [
+  {
+   "kind": "all",
+   "kw": [
+    "smart",
+    "off"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "smart",
+    "disable"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "turn off",
+    "intelligence"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "disable",
+    "brain"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "turn off",
+    "brain"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "turn off",
+    "mode"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "disable",
+    "mode"
+   ]
+  }
+ ],
+ "smart_on": [
+  {
+   "kind": "all",
+   "kw": [
+    "smart",
+    "on"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "smart",
+    "enable"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "turn on",
+    "intelligence"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "enable",
+    "brain"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "turn on",
+    "brain"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "turn on",
+    "mode"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "enable",
+    "mode"
+   ]
+  }
+ ],
+ "show_chat": [
+  {
+   "kind": "any",
+   "kw": [
+    "=chat",
+    "conversation",
+    "show chat"
+   ]
+  }
+ ],
+ "stop": [
+  {
+   "kind": "any",
+   "kw": [
+    "shut yourself down",
+    "power yourself off",
+    "exit",
+    "quit",
+    "terminate yourself"
+   ]
+  }
+ ],
+ "end_session": [
+  {
+   "kind": "any",
+   "kw": [
+    "thanks for the work",
+    "thank you for your work",
+    "=dismissed",
+    "over and out",
+    "that is all",
+    "that's all"
+   ]
+  }
+ ],
+ "mode_tete": [
+  {
+   "kind": "any",
+   "kw": [
+    "one on one",
+    "tete a tete",
+    "private mode",
+    "just us",
+    "alone"
+   ]
+  }
+ ],
+ "mode_crowd": [
+  {
+   "kind": "any",
+   "kw": [
+    "crowded",
+    "many people",
+    "guest mode",
+    "company mode"
+   ]
+  }
+ ],
+ "mode_normal": [
+  {
+   "kind": "any",
+   "kw": [
+    "normal mode",
+    "regular mode",
+    "usual mode"
+   ]
+  }
+ ],
+ "work_cancel": [
+  {
+   "kind": "all",
+   "kw": [
+    "work",
+    "off"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "work",
+    "cancel"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "work",
+    "disable"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "work",
+    "stop"
+   ]
+  }
+ ],
+ "work_mode": [
+  {
+   "kind": "any",
+   "kw": [
+    "work mode",
+    "working mode"
+   ]
+  }
+ ],
+ "morning": [
+  {
+   "kind": "any",
+   "kw": [
+    "good morning"
+   ]
+  }
+ ],
+ "protocol": [
+  {
+   "kind": "all",
+   "kw": [
+    "protocol",
+    "wake"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "protocol",
+    "awakening"
+   ]
+  }
+ ],
+ "systems": [
+  {
+   "kind": "all",
+   "kw": [
+    "start",
+    "systems"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "launch",
+    "systems"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "systems",
+    "startup"
+   ]
+  }
+ ],
+ "sound_on": [
+  {
+   "kind": "all",
+   "kw": [
+    "turn on",
+    "sound"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "sound",
+    "on"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "unmute"
+   ]
+  }
+ ],
+ "sound_off": [
+  {
+   "kind": "all",
+   "kw": [
+    "turn off",
+    "sound"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "sound",
+    "off"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "mute"
+   ]
+  }
+ ],
+ "volume_up": [
+  {
+   "kind": "any",
+   "kw": [
+    "louder",
+    "volume up",
+    "turn it up",
+    "increase volume",
+    "raise volume"
+   ]
+  }
+ ],
+ "volume_down": [
+  {
+   "kind": "any",
+   "kw": [
+    "quieter",
+    "volume down",
+    "turn it down",
+    "lower volume",
+    "decrease volume",
+    "softer"
+   ]
+  }
+ ],
+ "close_window": [
+  {
+   "kind": "any",
+   "kw": [
+    "close the window",
+    "close window",
+    "=close"
+   ]
+  }
+ ],
+ "fullscreen": [
+  {
+   "kind": "any",
+   "kw": [
+    "full screen",
+    "fullscreen",
+    "go full screen"
+   ]
+  }
+ ],
+ "minimize_all": [
+  {
+   "kind": "all",
+   "kw": [
+    "minimize",
+    "all"
+   ]
+  },
+  {
+   "kind": "any",
+   "kw": [
+    "show desktop",
+    "desktop"
+   ]
+  }
+ ],
+ "minimize": [
+  {
+   "kind": "any",
+   "kw": [
+    "minimize"
+   ]
+  }
+ ],
+ "pause_music": [
+  {
+   "kind": "any",
+   "kw": [
+    "=pause",
+    "=play",
+    "stop music",
+    "stop the music",
+    "pause music",
+    "resume music",
+    "play music"
+   ]
+  }
+ ],
+ "next_track": [
+  {
+   "kind": "any",
+   "kw": [
+    "next track",
+    "next song",
+    "skip track",
+    "skip song",
+    "skip this"
+   ]
+  }
+ ],
+ "prev_track": [
+  {
+   "kind": "any",
+   "kw": [
+    "previous track",
+    "previous song",
+    "last track",
+    "last song"
+   ]
+  }
+ ],
+ "stretch": [
+  {
+   "kind": "any",
+   "kw": [
+    "stretch",
+    "workout",
+    "exercise",
+    "warm up",
+    "warm-up"
+   ]
+  }
+ ],
+ "food": [
+  {
+   "kind": "any",
+   "kw": [
+    "eat",
+    "lunch",
+    "=food",
+    "dinner",
+    "breakfast",
+    "hungry"
+   ]
+  }
+ ],
+ "coffee": [
+  {
+   "kind": "any",
+   "kw": [
+    "coffee",
+    "=tea"
+   ]
+  }
+ ],
+ "rest": [
+  {
+   "kind": "any",
+   "kw": [
+    "break",
+    "take a rest",
+    "rest"
+   ]
+  }
+ ],
+ "water": [
+  {
+   "kind": "any",
+   "kw": [
+    "water",
+    "drink"
+   ]
+  }
+ ],
+ "eyes": [
+  {
+   "kind": "any",
+   "kw": [
+    "eyes",
+    "eyesight",
+    "vision"
+   ]
+  }
+ ],
+ "air": [
+  {
+   "kind": "any",
+   "kw": [
+    "ventilate",
+    "air the room",
+    "fresh air",
+    "stuffy",
+    "open the window"
+   ]
+  }
+ ],
+ "weather": [
+  {
+   "kind": "any",
+   "kw": [
+    "weather",
+    "forecast"
+   ]
+  }
+ ],
+ "music": [
+  {
+   "kind": "any",
+   "kw": [
+    "music",
+    "song",
+    "songs"
+   ]
+  }
+ ],
+ "film": [
+  {
+   "kind": "any",
+   "kw": [
+    "movie",
+    "film",
+    "series",
+    "tv show"
+   ]
+  }
+ ],
+ "market": [
+  {
+   "kind": "any",
+   "kw": [
+    "market",
+    "stocks",
+    "stock market"
+   ]
+  }
+ ],
+ "news": [
+  {
+   "kind": "any",
+   "kw": [
+    "news",
+    "headlines"
+   ]
+  }
+ ],
+ "youtube": [
+  {
+   "kind": "any",
+   "kw": [
+    "youtube"
+   ]
+  }
+ ],
+ "browser": [
+  {
+   "kind": "any",
+   "kw": [
+    "browser",
+    "internet",
+    "google"
+   ]
+  }
+ ],
+ "telegram": [
+  {
+   "kind": "any",
+   "kw": [
+    "telegram"
+   ]
+  }
+ ],
+ "phone": [
+  {
+   "kind": "all",
+   "kw": [
+    "connect",
+    "smartphone"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "connect",
+    "phone"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "connect",
+    "smartphone"
+   ]
+  }
+ ],
+ "office": [
+  {
+   "kind": "any",
+   "kw": [
+    "office",
+    "wps"
+   ]
+  }
+ ],
+ "temperature": [
+  {
+   "kind": "any",
+   "kw": [
+    "speccy"
+   ]
+  }
+ ],
+ "devmgmt": [
+  {
+   "kind": "any",
+   "kw": [
+    "device manager",
+    "devices"
+   ]
+  }
+ ],
+ "taskmgr": [
+  {
+   "kind": "any",
+   "kw": [
+    "task manager",
+    "=taskmgr",
+    "=manager"
+   ]
+  }
+ ],
+ "calc": [
+  {
+   "kind": "any",
+   "kw": [
+    "calculator",
+    "=calc"
+   ]
+  }
+ ],
+ "open_orb": [
+  {
+   "kind": "any",
+   "kw": [
+    "visual",
+    "=orb",
+    "=sphere",
+    "=ball"
+   ]
+  }
+ ],
+ "time": [
+  {
+   "kind": "any",
+   "kw": [
+    "what time",
+    "what's the time",
+    "current time",
+    "=time",
+    "what is the time"
+   ]
+  }
+ ],
+ "date": [
+  {
+   "kind": "any",
+   "kw": [
+    "what date",
+    "what's the date",
+    "today's date",
+    "what day is it",
+    "what is the date",
+    "=date"
+   ]
+  }
+ ],
+ "hello": [
+  {
+   "kind": "any",
+   "kw": [
+    "=hello",
+    "=hi",
+    "=hey"
+   ]
+  }
+ ],
+ "thanks": [
+  {
+   "kind": "any",
+   "kw": [
+    "thanks",
+    "thank you"
+   ]
+  }
+ ],
+ "how_are_you": [
+  {
+   "kind": "any",
+   "kw": [
+    "how are you",
+    "how's it going",
+    "how is it going"
+   ]
+  }
+ ],
+ "repeat": [
+  {
+   "kind": "any",
+   "kw": [
+    "repeat",
+    "say again",
+    "say that again",
+    "again",
+    "i didn't understand",
+    "i did not understand",
+    "pardon",
+    "come again"
+   ]
+  }
+ ],
+ "what_did": [
+  {
+   "kind": "any",
+   "kw": [
+    "what did you do",
+    "what have you done",
+    "last action"
+   ]
+  }
+ ],
+ "read_screen": [
+  {
+   "kind": "any",
+   "kw": [
+    "read the screen",
+    "read screen",
+    "what is on the screen",
+    "what's on the screen",
+    "read the text"
+   ]
+  }
+ ],
+ "docs_help": [
+  {
+   "kind": "any",
+   "kw": [
+    "in the documentation",
+    "documentation",
+    "docs",
+    "help with"
+   ]
+  }
+ ],
+ "tts_off": [
+  {
+   "kind": "all",
+   "kw": [
+    "voice",
+    "off"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "voice",
+    "disable"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "speech",
+    "off"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "speech",
+    "disable"
+   ]
+  },
+  {
+   "kind": "any",
+   "kw": [
+    "silent mode",
+    "no voice",
+    "don't speak aloud",
+    "do not speak aloud",
+    "stop talking aloud",
+    "stop speaking aloud"
+   ]
+  }
+ ],
+ "tts_on": [
+  {
+   "kind": "all",
+   "kw": [
+    "voice",
+    "on"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "voice",
+    "enable"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "speech",
+    "on"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "speech",
+    "enable"
+   ]
+  },
+  {
+   "kind": "any",
+   "kw": [
+    "speak aloud",
+    "bring back the voice",
+    "voice back",
+    "talk aloud"
+   ]
+  }
+ ],
+ "screenshot_folder": [
+  {
+   "kind": "all",
+   "kw": [
+    "screenshot",
+    "folder"
+   ]
+  }
+ ],
+ "screenshot_clipboard": [
+  {
+   "kind": "all",
+   "kw": [
+    "screenshot",
+    "clipboard"
+   ]
+  }
+ ],
+ "screenshot_window": [
+  {
+   "kind": "all",
+   "kw": [
+    "screenshot",
+    "window"
+   ]
+  },
+  {
+   "kind": "all",
+   "kw": [
+    "screenshot",
+    "active"
+   ]
+  }
+ ],
+ "screenshot": [
+  {
+   "kind": "any",
+   "kw": [
+    "screenshot",
+    "screen shot",
+    "screen capture",
+    "capture the screen",
+    "take a screenshot"
+   ]
+  }
+ ]
+}

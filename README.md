@@ -65,12 +65,22 @@ Tested on a clean Windows machine: wake word, command recognition and a spoken r
 The wake words are the `wake_words` setting: a comma-separated list, the first one is the main name. Create `settings.json` next to `main.py` (UTF-8) and restart:
 
 ```json
-{"wake_words": "компьютер, ты тут"}
+{"wake_words": "джарвис, ты тут"}
 ```
 
-Pick a word the small Vosk model recognises reliably and that you do not say in everyday talk (a common word such as "компьютер" may trigger by accident). Check what the recogniser heard in the `Услышал: ...` lines of the console.
+Pick a word the small Vosk model recognises reliably and that you do not say in everyday talk (a common word such as "computer" may trigger by accident and is cut out of your commands, e.g. "turn off the computer"). Check what the recogniser heard in the `Услышал: ...` lines of the console.
 
 Optional: `python skills_manifest.py --lock` pins the hashes of your skills (recommended once your skill set is final). Extra packages (system control, OCR, semantic search, Piper voice, Telegram voice messages, global hotkey) are listed in `requirements-extras.txt`.
+
+### English
+
+Russian is the default. For English commands and replies:
+
+1. Download `vosk-model-small-en-us-0.15` from <https://alphacephei.com/vosk/models> and unpack its contents into `model_en\` (next to `model\`).
+2. In `settings.json`: `{"language": "en", "wake_words": "assistant, jarvis"}` and restart.
+3. Say e.g. "assistant, what time is it", "timer for five minutes", "take a screenshot", "louder".
+
+The English pack (`lang\commands_en.json`, `lang\replies_en.json`) is bilingual for typed input; the speech recogniser listens to one language at a time. Replies are spoken by an English Windows voice (install "English (US)" speech in Windows settings). Not translated yet: the context follow-ups ("and tomorrow?") and texts that come from your notes, mail or the language model. Tests: `tests\phrases_en.txt`.
 
 ### Troubleshooting
 
@@ -110,13 +120,13 @@ See `AGENTS.md` for the architecture and the rules a contributor (human or AI) m
 ## Known limitations
 
 - Windows only; speech recognition quality depends on the small Vosk model.
-- Voice commands and docs are in Russian; localisation is not done yet.
+- Russian by default; an English pack is included (see "English"), other languages are not done. Docs are mostly Russian.
 - The core alone has 154 commands; most everyday Windows control lives in the (unpublished) toolkit.
 - No installer yet.
 
 ## Roadmap
 
-Toolkit packages, installer/portable build, English command pack, hardening and more tests.
+Toolkit packages, installer/portable build (with language choice), two-language recognition, hardening and more tests.
 
 ## License
 

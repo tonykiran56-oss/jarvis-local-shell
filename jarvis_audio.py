@@ -129,6 +129,9 @@ def say_file(name: str, text_backup: str = "") -> None:
     if not tts_enabled():
         print("Джарвис:", text_backup or name)
         return
+    if _non_ru() and text_backup and text_backup.strip():
+        say_text(text_backup)      # записанные .wav русские: в английском режиме говорим текстом
+        return
     path = next(
         (p for ext in (".wav", ".mp3")
          if os.path.exists(p := os.path.join(SOUNDS, name + ext))),
@@ -242,13 +245,16 @@ def _local_voice(text: str) -> None:
     v = None
     try:
         v = win32com.client.Dispatch("SAPI.SpVoice")
+        is_ru = any(("а" <= ch.lower() <= "я") or ch in "ёЁ" for ch in text)
+        keys = (("russian", "ru-ru", "ru_ru", "irina", "pavel") if is_ru
+                else ("english", "en-us", "en_us", "en-gb", "david", "zira", "hazel"))
         for tok in v.GetVoices():
             s = (tok.Id + " " + tok.GetDescription()).lower()
-            if any(k in s for k in ("russian", "ru-ru", "ru_ru", "irina", "pavel")):
+            if any(k in s for k in keys):
                 v.Voice = tok
                 break
         else:
-            print("Внимание: русский голос Windows не найден.")
+            print("Внимание: голос Windows для нужного языка не найден.")
         v.Rate = 1
         v.Speak(text, 1)                  # асинхронно
         while not v.WaitUntilDone(50):
@@ -398,10 +404,23 @@ def _recorded_for(text: str):
         return name
     return None
 
+def _tr(t):
+    try:
+        import lang_pack
+        return lang_pack.tr(t)
+    except Exception:
+        return t
+
+def _non_ru():
+    try:
+        import lang_pack
+        return lang_pack._lang() != "ru"
+    except Exception:
+        return False
 
 def say_text(text: str, emotion: str = "neutral") -> None:
     global _current_emotion
-    text = prepare_text(text.strip())
+    text = prepare_text(_tr(text.strip()))
     if not text:
         return
     try:                          # контекст диалога: последняя фраза Джарвиса («запомни это», «напомни об этом»)
@@ -450,6 +469,10 @@ def say_assembled(words_list: list, fallback_text: str = ""):
     Если каких-то файлов нет, читает fallback_text обычным голосом (TTS)."""
     if not tts_enabled():
         return
+    if _non_ru() and fallback_text:
+        say_text(fallback_text)
+        return
+    
     combined = AudioSegment.empty()
     base_path = os.path.join(SOUNDS, "base")
     missing = []

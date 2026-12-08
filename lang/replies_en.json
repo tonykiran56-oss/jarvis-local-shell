@@ -1,0 +1,1333 @@
+{
+ "Доброе утро, сэр. Рад видеть вас в добром здравии.": {
+  "en": "Good morning, sir. Glad to see you in good health.",
+  "where": [
+   "commands.py:272"
+  ]
+ },
+ "Инициализирую протокол пробуждения.": {
+  "en": "Initializing the wake-up protocol.",
+  "where": [
+   "commands.py:275"
+  ]
+ },
+ "С возвращением, сэр. Энергосеть стабильна, терминалы готовы к работе.": {
+  "en": "Welcome back, sir. The power grid is stable, terminals are ready.",
+  "where": [
+   "commands.py:278"
+  ]
+ },
+ "Ищу, сэр.": {
+  "en": "Searching, sir.",
+  "where": [
+   "commands.py:302"
+  ]
+ },
+ "Таймер на {amount} {label} установлен.": {
+  "en": "Timer set for {amount} {label}.",
+  "where": [
+   "commands.py:433"
+  ]
+ },
+ "Загружаю умный режим, это займёт немного времени.": {
+  "en": "Loading smart mode, this will take a moment.",
+  "where": [
+   "commands.py:610"
+  ]
+ },
+ "Умный режим отключён, сэр.": {
+  "en": "Smart mode is off, sir.",
+  "where": [
+   "commands.py:626"
+  ]
+ },
+ "Приветствую, сэр.": {
+  "en": "Greetings, sir.",
+  "where": [
+   "commands.py:822"
+  ]
+ },
+ "Всегда к вашим услугам, сэр.": {
+  "en": "Always at your service, sir.",
+  "where": [
+   "commands.py:825",
+   "commands.py:853"
+  ]
+ },
+ "Мы подключены и готовы.": {
+  "en": "We are connected and ready.",
+  "where": [
+   "commands.py:828"
+  ]
+ },
+ "Отключаю питание.": {
+  "en": "Powering down.",
+  "where": [
+   "commands.py:856",
+   "extra_commands.py:38"
+  ]
+ },
+ "Пока нечего повторять, сэр.": {
+  "en": "Nothing to repeat yet, sir.",
+  "where": [
+   "commands.py:258"
+  ]
+ },
+ "Последнее действие: {last_action_name}": {
+  "en": "Last action: {last_action_name}",
+  "where": [
+   "commands.py:262"
+  ]
+ },
+ "Сэр, визуализация запущена.": {
+  "en": "Sir, the visualization is running.",
+  "where": [
+   "commands.py:332"
+  ]
+ },
+ "Сэр, уточните время. Например: 'таймер на 5 минут'.": {
+  "en": "Sir, please specify the time. For example: 'timer for 5 minutes'.",
+  "where": [
+   "commands.py:410"
+  ]
+ },
+ "Сэр, таймер отменён.": {
+  "en": "Sir, the timer is cancelled.",
+  "where": [
+   "commands.py:454"
+  ]
+ },
+ "Сэр, активных таймеров нет.": {
+  "en": "Sir, there are no active timers.",
+  "where": [
+   "commands.py:456"
+  ]
+ },
+ "Сэр, свежих сводок пока нет. Запустите рабочий режим.": {
+  "en": "Sir, no fresh digests yet. Start work mode.",
+  "where": [
+   "commands.py:490"
+  ]
+ },
+ "Будильник на {hour}:{minute} установлен.": {
+  "en": "Alarm set for {hour}:{minute}.",
+  "where": [
+   "commands.py:596",
+   "commands.py:589"
+  ]
+ },
+ "Сэр, уточните время. Например: 'будильник на 14:30'.": {
+  "en": "Sir, please specify the time. For example: 'alarm at 14:30'.",
+  "where": [
+   "commands.py:599"
+  ]
+ },
+ "Умный режим активирован, сэр.": {
+  "en": "Smart mode activated, sir.",
+  "where": [
+   "commands.py:608",
+   "commands.py:614"
+  ]
+ },
+ "Рабочий режим уже выполняется, сэр.": {
+  "en": "Work mode is already running, sir.",
+  "where": [
+   "commands.py:632"
+  ]
+ },
+ "Загружаю умный режим, подождите.": {
+  "en": "Loading smart mode, please wait.",
+  "where": [
+   "commands.py:722"
+  ]
+ },
+ "Хорошо, сэр. Слушаю команды.": {
+  "en": "Very well, sir. Listening for commands.",
+  "where": [
+   "commands.py:1201"
+  ]
+ },
+ "Последний вопрос был: {last_question}": {
+  "en": "The last question was: {last_question}",
+  "where": [
+   "commands.py:264"
+  ]
+ },
+ "Пока ничего не делал, сэр.": {
+  "en": "I haven't done anything yet, sir.",
+  "where": [
+   "commands.py:266"
+  ]
+ },
+ "Не удалось запустить визуализацию.": {
+  "en": "Could not start the visualization.",
+  "where": [
+   "commands.py:334"
+  ]
+ },
+ "Сэр, время вышло.": {
+  "en": "Sir, time is up.",
+  "where": [
+   "commands.py:441"
+  ]
+ },
+ "Сэр, рабочая сводка готова.": {
+  "en": "Sir, the work digest is ready.",
+  "where": [
+   "commands.py:645"
+  ]
+ },
+ "Рабочий режим завершился с ошибкой, смотрите output\\work_mode.log.": {
+  "en": "Work mode finished with an error, see output\\work_mode.log.",
+  "where": [
+   "commands.py:647"
+  ]
+ },
+ "Сэр, утренний кофе. Самое время взбодриться.": {
+  "en": "Sir, morning coffee. High time to wake up.",
+  "where": [
+   "commands.py:1258"
+  ]
+ },
+ "Сэр, этот навык не установлен.": {
+  "en": "Sir, this skill is not installed.",
+  "where": [
+   "commands.py:37"
+  ]
+ },
+ "Сэр, важных новостей в сводке нет.": {
+  "en": "Sir, there is no important news in the digest.",
+  "where": [
+   "commands.py:507"
+  ]
+ },
+ "Не удалось прочитать сводку.": {
+  "en": "Could not read the digest.",
+  "where": [
+   "commands.py:521"
+  ]
+ },
+ "Сэр, доброе утро. Время вставать.": {
+  "en": "Sir, good morning. Time to get up.",
+  "where": [
+   "commands.py:563"
+  ]
+ },
+ "Память занята рабочим режимом, подождите.": {
+  "en": "Memory is busy with work mode, please wait.",
+  "where": [
+   "commands.py:617"
+  ]
+ },
+ "Сэр, опасные команды я выполняю только по одной.": {
+  "en": "Sir, I run dangerous commands one at a time only.",
+  "where": [
+   "commands.py:1183"
+  ]
+ },
+ "Вы имели в виду: {ACTION_TITLES_get_ra}? Скажите: подтверждаю.": {
+  "en": "Did you mean: {ACTION_TITLES_get_ra}? Say: confirm.",
+  "where": [
+   "commands.py:1189"
+  ]
+ },
+ "Сэр, время вечернего чая. Можно немного расслабиться.": {
+  "en": "Sir, it is evening tea time. You can relax a little.",
+  "where": [
+   "commands.py:1262"
+  ]
+ },
+ "Отменил, сэр.": {
+  "en": "Cancelled, sir.",
+  "where": [
+   "commands.py:1160"
+  ]
+ },
+ "Сэр, рекомендую выпить стакан воды.": {
+  "en": "Sir, I recommend drinking a glass of water.",
+  "where": [
+   "commands.py:1266"
+  ]
+ },
+ "Сэр, уровень гидратации снижается. Рекомендую стакан воды.": {
+  "en": "Sir, your hydration level is dropping. I recommend a glass of water.",
+  "where": [
+   "extra_commands.py:8"
+  ]
+ },
+ "Сэр, ваши глаза работают без перерыва.": {
+  "en": "Sir, your eyes have been working without a break.",
+  "where": [
+   "extra_commands.py:13"
+  ]
+ },
+ "Есть.": {
+  "en": "Got it.",
+  "where": [
+   "extra_commands.py:18"
+  ]
+ },
+ "Загружаю, сэр.": {
+  "en": "Loading, sir.",
+  "where": [
+   "extra_commands.py:24"
+  ]
+ },
+ "Начинаю диагностику системы.": {
+  "en": "Starting system diagnostics.",
+  "where": [
+   "extra_commands.py:32"
+  ]
+ },
+ "Приветствую, сэр. Системы запущены.": {
+  "en": "Greetings, sir. Systems are online.",
+  "where": [
+   "main.py:188"
+  ]
+ },
+ "Сэр, по какой теме искать? Например: «что у меня по отпуску».": {
+  "en": "Sir, what topic should I search? For example: 'what do I have on vacation'.",
+  "where": [
+   "about_cmd.py:144"
+  ]
+ },
+ "Активных устройств вывода звука: {len_devices}. Список в консоли.": {
+  "en": "Active audio output devices: {len_devices}. The list is in the console.",
+  "where": [
+   "audio_out.py:187"
+  ]
+ },
+ "Сэр, не удалось переключить звук, подробности в консоли.": {
+  "en": "Sir, I could not switch the audio, details are in the console.",
+  "where": [
+   "audio_out.py:159"
+  ]
+ },
+ "Сэр, не удалось получить список устройств.": {
+  "en": "Sir, I could not get the device list.",
+  "where": [
+   "audio_out.py:183"
+  ]
+ },
+ "Сначала активируйте окно браузера, сэр.": {
+  "en": "Please activate the browser window first, sir.",
+  "where": [
+   "browser.py:124"
+  ]
+ },
+ "Готово, сэр.": {
+  "en": "Done, sir.",
+  "where": [
+   "browser.py:129",
+   "media.py:7",
+   "media.py:23",
+   "media.py:29",
+   "procman.py:174",
+   "system.py:40",
+   "system.py:44",
+   "system.py:48",
+   "system.py:52",
+   "system.py:56",
+   "system.py:59",
+   "web.py:21",
+   "web.py:25",
+   "web.py:29",
+   "web.py:33",
+   "web.py:37",
+   "web.py:42",
+   "web.py:46",
+   "winmgr.py:145"
+  ]
+ },
+ "Такого сайта нет в списке. Добавьте его в sites.json.": {
+  "en": "That site is not in the list. Add it to sites.json.",
+  "where": [
+   "browser.py:172"
+  ]
+ },
+ "Не понял, где и что искать. Например: найди в ютубе котиков.": {
+  "en": "I didn't understand where and what to search. For example: search YouTube for cats.",
+  "where": [
+   "browser.py:181"
+  ]
+ },
+ "Активное окно — не браузер, сэр.": {
+  "en": "The active window is not a browser, sir.",
+  "where": [
+   "browser.py:232"
+  ]
+ },
+ "Модель кластера выгружена из памяти.": {
+  "en": "The cluster model has been unloaded from memory.",
+  "where": [
+   "cluster_cmd.py:51"
+  ]
+ },
+ "Передаю вопрос кластеру. Это займёт несколько минут, сэр.": {
+  "en": "Passing the question to the cluster. This will take a few minutes, sir.",
+  "where": [
+   "cluster_cmd.py:61"
+  ]
+ },
+ "Сэр, не удалось записать настройки кластера.": {
+  "en": "Sir, I could not save the cluster settings.",
+  "where": [
+   "cluster_cmd.py:35"
+  ]
+ },
+ "Какой вопрос задать кластеру, сэр?": {
+  "en": "What question should I ask the cluster, sir?",
+  "where": [
+   "cluster_cmd.py:59"
+  ]
+ },
+ "Включаю режим кода. Большая модель грузится дольше, подождите.": {
+  "en": "Enabling code mode. The big model takes longer to load, please wait.",
+  "where": [
+   "code_mode.py:27"
+  ]
+ },
+ "Режим кода выключен, сэр. Остаётся обычный умный режим.": {
+  "en": "Code mode is off, sir. Regular smart mode remains.",
+  "where": [
+   "code_mode.py:43"
+  ]
+ },
+ "Режим кода включён, сэр.": {
+  "en": "Code mode is on, sir.",
+  "where": [
+   "code_mode.py:25"
+  ]
+ },
+ "Сэр, о чём подумать? Скажите: подумай глубже, и сам вопрос.": {
+  "en": "Sir, what should I think about? Say: think deeper, and then the question.",
+  "where": [
+   "code_mode.py:51"
+  ]
+ },
+ "Режим кода готов, сэр.": {
+  "en": "Code mode is ready, sir.",
+  "where": [
+   "code_mode.py:31"
+  ]
+ },
+ "Сэр, пока нечего запоминать.": {
+  "en": "Sir, there is nothing to remember yet.",
+  "where": [
+   "ctx_cmd.py:96"
+  ]
+ },
+ "Сэр, пока нечего записывать.": {
+  "en": "Sir, there is nothing to note down yet.",
+  "where": [
+   "ctx_cmd.py:106"
+  ]
+ },
+ "Сэр, когда напомнить? Например: «напомни об этом через час».": {
+  "en": "Sir, when should I remind you? For example: 'remind me about this in an hour'.",
+  "where": [
+   "ctx_cmd.py:115"
+  ]
+ },
+ "Сэр, о чём напомнить?": {
+  "en": "Sir, what should I remind you about?",
+  "where": [
+   "ctx_cmd.py:119"
+  ]
+ },
+ "Сэр, повторять пока нечего.": {
+  "en": "Sir, there is nothing to repeat yet.",
+  "where": [
+   "ctx_cmd.py:144"
+  ]
+ },
+ "Сэр, такие команды повторяю только после прямой просьбы.": {
+  "en": "Sir, I repeat such commands only on a direct request.",
+  "where": [
+   "ctx_cmd.py:148",
+   "followup_cmd.py:57"
+  ]
+ },
+ "Сэр, мы пока ни о чём не говорили.": {
+  "en": "Sir, we haven't talked about anything yet.",
+  "where": [
+   "ctx_cmd.py:156"
+  ]
+ },
+ "Сэр, на сегодня у вас ничего не запланировано.": {
+  "en": "Sir, you have nothing planned for today.",
+  "where": [
+   "ctx_cmd.py:194"
+  ]
+ },
+ "Сэр, уточните время и о чём напомнить.": {
+  "en": "Sir, please specify the time and what to remind you about.",
+  "where": [
+   "ctx_cmd.py:134"
+  ]
+ },
+ "Диспетчер включён, сэр. Загрузится при первом вопросе.": {
+  "en": "Dispatcher is on, sir. It will load on the first question.",
+  "where": [
+   "dispatcher_cmd.py:17"
+  ]
+ },
+ "Сэр, не удалось записать настройки диспетчера.": {
+  "en": "Sir, I could not save the dispatcher settings.",
+  "where": [
+   "dispatcher_cmd.py:19",
+   "dispatcher_cmd.py:29"
+  ]
+ },
+ "Диспетчер выключен, сэр.": {
+  "en": "Dispatcher is off, sir.",
+  "where": [
+   "dispatcher_cmd.py:27"
+  ]
+ },
+ "В документации ничего подходящего не нашёл, сэр.": {
+  "en": "I found nothing suitable in the documentation, sir.",
+  "where": [
+   "docs_cmd.py:28"
+  ]
+ },
+ "Сэр, индекс документации недоступен. Запустите index_docs build.": {
+  "en": "Sir, the documentation index is unavailable. Run index_docs build.",
+  "where": [
+   "docs_cmd.py:25"
+  ]
+ },
+ "Сэр, какой файл найти? Скажите: найди файл, и название.": {
+  "en": "Sir, which file should I find? Say: find file, and the name.",
+  "where": [
+   "files.py:110"
+  ]
+ },
+ "Ищу.": {
+  "en": "Searching.",
+  "where": [
+   "files.py:115"
+  ]
+ },
+ "Нашёл {os_path_basename_fir}, в папке {folder}.{extra} Скажите: открой найденный.": {
+  "en": "Found {os_path_basename_fir}, in folder {folder}.{extra} Say: open found.",
+  "where": [
+   "files.py:125"
+  ]
+ },
+ "Сэр, сначала скажите, какой файл найти.": {
+  "en": "Sir, first tell me which file to find.",
+  "where": [
+   "files.py:132"
+  ]
+ },
+ "Сэр, этот файл уже не на месте.": {
+  "en": "Sir, that file is no longer in place.",
+  "where": [
+   "files.py:136"
+  ]
+ },
+ "Сэр, ничего похожего не нашёл.": {
+  "en": "Sir, I found nothing similar.",
+  "where": [
+   "files.py:118"
+  ]
+ },
+ "Это программа или скрипт, сэр. Запускать не буду, показал в проводнике.": {
+  "en": "That is a program or script, sir. I won't run it, I showed it in Explorer.",
+  "where": [
+   "files.py:141"
+  ]
+ },
+ "Открываю.": {
+  "en": "Opening.",
+  "where": [
+   "files.py:144"
+  ]
+ },
+ "Не получилось открыть файл.": {
+  "en": "Could not open the file.",
+  "where": [
+   "files.py:147"
+  ]
+ },
+ "Сэр, уточнение к чему? Контекста нет.": {
+  "en": "Sir, a follow-up to what? There is no context.",
+  "where": [
+   "followup_cmd.py:48",
+   "followup_cmd.py:69"
+  ]
+ },
+ "Ускорение на видеокарте включено, сэр. Модель загрузится при следующем вопросе.": {
+  "en": "GPU acceleration is on, sir. The model will load on the next question.",
+  "where": [
+   "gpu_cmd.py:18"
+  ]
+ },
+ "Сэр, не удалось записать настройки ускорения.": {
+  "en": "Sir, I could not save the acceleration settings.",
+  "where": [
+   "gpu_cmd.py:20",
+   "gpu_cmd.py:29"
+  ]
+ },
+ "Ускорение выключено, сэр. Считаю на процессоре.": {
+  "en": "Acceleration is off, sir. Computing on the CPU.",
+  "where": [
+   "gpu_cmd.py:27"
+  ]
+ },
+ "Пора размяться, сэр. Уровень вашей активности критически снизился.": {
+  "en": "Time to stretch, sir. Your activity level has dropped critically.",
+  "where": [
+   "health.py:28"
+  ]
+ },
+ "Сэр, объявляю перерыв на кофе. Системы переведены в режим ожидания.": {
+  "en": "Sir, I am declaring a coffee break. Systems are on standby.",
+  "where": [
+   "health.py:31"
+  ]
+ },
+ "Разумное решение, сэр. Небольшая пауза повысит эффективность.": {
+  "en": "A wise decision, sir. A short break will improve efficiency.",
+  "where": [
+   "health.py:34"
+  ]
+ },
+ "Рекомендую выпить стакан чистой воды, сэр.": {
+  "en": "I recommend drinking a glass of clean water, sir.",
+  "where": [
+   "health.py:37"
+  ]
+ },
+ "Сэр, оторвитесь от монитора и сделайте гимнастику для глаз.": {
+  "en": "Sir, look away from the monitor and do some eye exercises.",
+  "where": [
+   "health.py:40"
+  ]
+ },
+ "Датчики фиксируют духоту. Сэр, откройте окно для притока кислорода.": {
+  "en": "Sensors detect stuffiness. Sir, open a window for fresh air.",
+  "where": [
+   "health.py:43"
+  ]
+ },
+ "Яркость {target} процентов.": {
+  "en": "Brightness {target} percent.",
+  "where": [
+   "hwctl.py:168"
+  ]
+ },
+ "Микрофон включён, сэр.": {
+  "en": "Microphone is on, sir.",
+  "where": [
+   "hwctl.py:226"
+  ]
+ },
+ "Микрофон выключен на {minutes} мин. Я вас не услышу: вернуть можно клавишами {HOTKEY_replace______}.": {
+  "en": "Microphone is off for {minutes} min. I won't hear you: restore it with the keys {HOTKEY_replace______}.",
+  "where": [
+   "hwctl.py:255"
+  ]
+ },
+ "Микрофон выключен на {MIC_DEFAULT_MIN} мин.": {
+  "en": "Microphone is off for {MIC_DEFAULT_MIN} min.",
+  "where": [
+   "hwctl.py:274"
+  ]
+ },
+ "Не удалось выключить микрофон.": {
+  "en": "Could not turn off the microphone.",
+  "where": [
+   "hwctl.py:238"
+  ]
+ },
+ "На сколько процентов поставить яркость?": {
+  "en": "To what percent should I set the brightness?",
+  "where": [
+   "hwctl.py:164"
+  ]
+ },
+ "Не удалось включить микрофон.": {
+  "en": "Could not turn on the microphone.",
+  "where": [
+   "hwctl.py:222"
+  ]
+ },
+ "Сэр, для этого нужен умный режим. Скажите: включи умный режим.": {
+  "en": "Sir, this needs smart mode. Say: turn on smart mode.",
+  "where": [
+   "look_cmd.py:219"
+  ]
+ },
+ "Сэр, в окне я ничего не вижу.": {
+  "en": "Sir, I see nothing in the window.",
+  "where": [
+   "look_cmd.py:230"
+  ]
+ },
+ "Сэр, модель сейчас занята другим ответом.": {
+  "en": "Sir, the model is busy with another answer.",
+  "where": [
+   "look_cmd.py:236"
+  ]
+ },
+ "Сэр, модель не ответила.": {
+  "en": "Sir, the model did not answer.",
+  "where": [
+   "look_cmd.py:239"
+  ]
+ },
+ "Сэр, не нашёл, что ответить.": {
+  "en": "Sir, I couldn't find what to answer.",
+  "where": [
+   "look_cmd.py:244"
+  ]
+ },
+ "Следующий трек.": {
+  "en": "Next track.",
+  "where": [
+   "media.py:12"
+  ]
+ },
+ "Предыдущий трек.": {
+  "en": "Previous track.",
+  "where": [
+   "media.py:17"
+  ]
+ },
+ "Сэр, что именно запомнить?": {
+  "en": "Sir, what exactly should I remember?",
+  "where": [
+   "memory.py:14"
+  ]
+ },
+ "Сэр, что записать в заметки?": {
+  "en": "Sir, what should I write in the notes?",
+  "where": [
+   "memory.py:32"
+  ]
+ },
+ "Сэр, заметок пока нет.": {
+  "en": "Sir, there are no notes yet.",
+  "where": [
+   "memory.py:40"
+  ]
+ },
+ "Сэр, по состоянию на {st__time}: {summary_st__counts}.": {
+  "en": "Sir, as of {st__time}: {summary_st__counts}.",
+  "where": [
+   "memory_review.py:275"
+  ]
+ },
+ "Сэр, ночной разбор памяти: {summary_st__counts}. Скажите «что по памяти» или откройте memory_review.": {
+  "en": "Sir, night memory review: {summary_st__counts}. Say 'memory status' or open memory_review.",
+  "where": [
+   "memory_review.py:288"
+  ]
+ },
+ "Сэр, разбор памяти ещё не запускался. Скажите: разбор памяти.": {
+  "en": "Sir, memory review has not run yet. Say: memory review.",
+  "where": [
+   "memory_review.py:273"
+  ]
+ },
+ "Сэр, подробнее о чём? Задайте вопрос.": {
+  "en": "Sir, more about what? Ask a question.",
+  "where": [
+   "more_cmd.py:40"
+  ]
+ },
+ "Нашёл: {len_hits}. Подсвечиваю.": {
+  "en": "Found: {len_hits}. Highlighting.",
+  "where": [
+   "ocr_cmd.py:105",
+   "uia_cmd.py:242"
+  ]
+ },
+ "Сэр, на экране {len_items} фрагментов текста, важного не вижу.": {
+  "en": "Sir, there are {len_items} text fragments on screen, nothing important.",
+  "where": [
+   "ocr_cmd.py:86"
+  ]
+ },
+ "Сэр, какой текст искать?": {
+  "en": "Sir, what text should I look for?",
+  "where": [
+   "ocr_cmd.py:96"
+  ]
+ },
+ "Сэр, «{word}» на экране не нашёл.": {
+  "en": "Sir, I didn't find '{word}' on the screen.",
+  "where": [
+   "ocr_cmd.py:103"
+  ]
+ },
+ "Сэр, распознавание не удалось: {e}": {
+  "en": "Sir, recognition failed: {e}",
+  "where": [
+   "ocr_cmd.py:74"
+  ]
+ },
+ "Хорошо, сэр. Напоминания отложены на {minutes} мин.": {
+  "en": "Very well, sir. Reminders postponed for {minutes} min.",
+  "where": [
+   "proactive.py:589"
+  ]
+ },
+ "Напоминания выключены.": {
+  "en": "Reminders are off.",
+  "where": [
+   "proactive.py:616"
+  ]
+ },
+ "Не удалось сохранить настройку.": {
+  "en": "Could not save the setting.",
+  "where": [
+   "proactive.py:598"
+  ]
+ },
+ "Напоминания отложены ещё на {round_left___60} мин.": {
+  "en": "Reminders are postponed for another {round_left___60} min.",
+  "where": [
+   "proactive.py:618"
+  ]
+ },
+ "Напоминания работают, сэр.": {
+  "en": "Reminders are working, sir.",
+  "where": [
+   "proactive.py:620"
+  ]
+ },
+ "Завершаю {key}: {len_procs} {plural_len_procs}.": {
+  "en": "Terminating {key}: {len_procs} {plural_len_procs}.",
+  "where": [
+   "procman.py:169"
+  ]
+ },
+ "Не понял, какую программу завершить.": {
+  "en": "I didn't understand which program to close.",
+  "where": [
+   "procman.py:158"
+  ]
+ },
+ "«{target}» нет в списке разрешённых программ. Добавьте её в processes.json.": {
+  "en": "'{target}' is not in the list of allowed programs. Add it to processes.json.",
+  "where": [
+   "procman.py:162"
+  ]
+ },
+ "{key_capitalize} сейчас не запущен.": {
+  "en": "{key_capitalize} is not running now.",
+  "where": [
+   "procman.py:167"
+  ]
+ },
+ "Часть процессов не поддалась: возможно, они запущены от администратора.": {
+  "en": "Some processes resisted: they may be running as administrator.",
+  "where": [
+   "procman.py:172"
+  ]
+ },
+ "Скажите уровень: низкий, обычный, повышенный или высокий.": {
+  "en": "Say a level: low, normal, above normal or high.",
+  "where": [
+   "procman.py:186"
+  ]
+ },
+ "Приоритет {label}: {LEVEL_RU_level}.": {
+  "en": "Priority of {label}: {LEVEL_RU_level}.",
+  "where": [
+   "procman.py:208"
+  ]
+ },
+ "Windows не разрешила изменить приоритет.": {
+  "en": "Windows did not allow changing the priority.",
+  "where": [
+   "procman.py:210"
+  ]
+ },
+ "Сэр, подозрительных процессов не вижу.": {
+  "en": "Sir, I see no suspicious processes.",
+  "where": [
+   "procman.py:260"
+  ]
+ },
+ "С этим окном приоритет менять нельзя.": {
+  "en": "Priority cannot be changed for this window.",
+  "where": [
+   "procman.py:193"
+  ]
+ },
+ "«{target}» нет в списке разрешённых программ.": {
+  "en": "'{target}' is not in the list of allowed programs.",
+  "where": [
+   "procman.py:199"
+  ]
+ },
+ "{label_capitalize} сейчас не запущен.": {
+  "en": "{label_capitalize} is not running now.",
+  "where": [
+   "procman.py:204"
+  ]
+ },
+ "Сэр, не получилось получить список процессов.": {
+  "en": "Sir, I could not get the process list.",
+  "where": [
+   "procman.py:231",
+   "procman.py:244"
+  ]
+ },
+ "Сэр, проверка процессов не удалась.": {
+  "en": "Sir, the process check failed.",
+  "where": [
+   "procman.py:257"
+  ]
+ },
+ "Сэр, сценариев нет.": {
+  "en": "Sir, there are no scenarios.",
+  "where": [
+   "scenario_cmd.py:353"
+  ]
+ },
+ "{what} сохранён, сэр.": {
+  "en": "{what} saved, sir.",
+  "where": [
+   "screenshot.py:128"
+  ]
+ },
+ "Открываю папку со снимками.": {
+  "en": "Opening the screenshots folder.",
+  "where": [
+   "screenshot.py:155"
+  ]
+ },
+ "Не вижу активного окна.": {
+  "en": "I don't see an active window.",
+  "where": [
+   "screenshot.py:119"
+  ]
+ },
+ "Снимок экрана в буфере обмена, сэр.": {
+  "en": "The screenshot is in the clipboard, sir.",
+  "where": [
+   "screenshot.py:146"
+  ]
+ },
+ "Не удалось сделать снимок.": {
+  "en": "Could not take the screenshot.",
+  "where": [
+   "screenshot.py:116"
+  ]
+ },
+ "Не удалось сохранить снимок.": {
+  "en": "Could not save the screenshot.",
+  "where": [
+   "screenshot.py:125"
+  ]
+ },
+ "Не удалось скопировать снимок в буфер.": {
+  "en": "Could not copy the screenshot to the clipboard.",
+  "where": [
+   "screenshot.py:149"
+  ]
+ },
+ "Ошибок {n_fail}, предупреждений {n_warn}. Главное: {join_worst}. Подробности в файле selftest.": {
+  "en": "Errors: {n_fail}, warnings: {n_warn}. Main issues: {join_worst}. Details are in the selftest file.",
+  "where": [
+   "selftest.py:308"
+  ]
+ },
+ "Открываю настройки, сэр.": {
+  "en": "Opening settings, sir.",
+  "where": [
+   "settings_cmd.py:17"
+  ]
+ },
+ "Не получилось открыть настройки.": {
+  "en": "Could not open the settings.",
+  "where": [
+   "settings_cmd.py:20"
+  ]
+ },
+ "Процессор {c} процентов, память {r} процентов.": {
+  "en": "CPU {c} percent, memory {r} percent.",
+  "where": [
+   "status_cmd.py:77"
+  ]
+ },
+ "Строка состояния включена.": {
+  "en": "The status bar is on.",
+  "where": [
+   "status_cmd.py:83"
+  ]
+ },
+ "Строка состояния выключена.": {
+  "en": "The status bar is off.",
+  "where": [
+   "status_cmd.py:88"
+  ]
+ },
+ "Сэр, метрик нет: не установлен psutil.": {
+  "en": "Sir, no metrics: psutil is not installed.",
+  "where": [
+   "status_cmd.py:73"
+  ]
+ },
+ "Открываю диспетчер задач.": {
+  "en": "Opening Task Manager.",
+  "where": [
+   "system.py:81"
+  ]
+ },
+ "Открываю диспетчер устройств, сэр.": {
+  "en": "Opening Device Manager, sir.",
+  "where": [
+   "system.py:86"
+  ]
+ },
+ "Сэр, выключение отменено.": {
+  "en": "Sir, the shutdown is cancelled.",
+  "where": [
+   "system.py:156"
+  ]
+ },
+ "Сэр, компьютер выключится через {amount} {unit}.": {
+  "en": "Sir, the computer will shut down in {amount} {unit}.",
+  "where": [
+   "system.py:149"
+  ]
+ },
+ "Сэр, уточните время. Например: 'выключи компьютер через 10 минут'.": {
+  "en": "Sir, please specify the time. For example: 'shut down the computer in 10 minutes'.",
+  "where": [
+   "system.py:152"
+  ]
+ },
+ "Окно закрыто.": {
+  "en": "Window closed.",
+  "where": [
+   "system.py:167"
+  ]
+ },
+ "Полноэкранный режим.": {
+  "en": "Full screen mode.",
+  "where": [
+   "system.py:178"
+  ]
+ },
+ "Не удалось закрыть окно.": {
+  "en": "Could not close the window.",
+  "where": [
+   "system.py:170"
+  ]
+ },
+ "Не удалось включить полноэкранный режим.": {
+  "en": "Could not enable full screen mode.",
+  "where": [
+   "system.py:181"
+  ]
+ },
+ "Удалил выполненных заметок: {delete_notes_rows}. Вернуть: «верни удалённое».": {
+  "en": "Deleted completed notes: {delete_notes_rows}. To restore, say 'restore deleted'.",
+  "where": [
+   "tidy_cmd.py:193"
+  ]
+ },
+ "Удалил заметок: {delete_notes_rows}. Вернуть: «верни удалённое».": {
+  "en": "Deleted notes: {delete_notes_rows}. To restore, say 'restore deleted'.",
+  "where": [
+   "tidy_cmd.py:201"
+  ]
+ },
+ "Удалил: в {t_get__time} {spoken_lbl}. Вернуть: «верни удалённое».": {
+  "en": "Deleted: at {t_get__time} {spoken_lbl}. To restore, say 'restore deleted'.",
+  "where": [
+   "tidy_cmd.py:272"
+  ]
+ },
+ "Удалил планов: {delete_plans_rows}. Вернуть: «верни удалённое».": {
+  "en": "Deleted plans: {delete_plans_rows}. To restore, say 'restore deleted'.",
+  "where": [
+   "tidy_cmd.py:280"
+  ]
+ },
+ "Сэр, заметок нет.": {
+  "en": "Sir, there are no notes.",
+  "where": [
+   "tidy_cmd.py:159",
+   "tidy_cmd.py:199"
+  ]
+ },
+ "Сэр, выполненных заметок нет.": {
+  "en": "Sir, there are no completed notes.",
+  "where": [
+   "tidy_cmd.py:191"
+  ]
+ },
+ "Сэр, планов и напоминаний нет.": {
+  "en": "Sir, there are no plans or reminders.",
+  "where": [
+   "tidy_cmd.py:254"
+  ]
+ },
+ "Сэр, выполненных и просроченных планов нет.": {
+  "en": "Sir, there are no completed or overdue plans.",
+  "where": [
+   "tidy_cmd.py:278"
+  ]
+ },
+ "Сэр, возвращать нечего.": {
+  "en": "Sir, there is nothing to restore.",
+  "where": [
+   "tidy_cmd.py:289"
+  ]
+ },
+ "Вернул заметок: {len_items}.": {
+  "en": "Restored notes: {len_items}.",
+  "where": [
+   "tidy_cmd.py:298"
+  ]
+ },
+ "Вернул планов: {len_items}.": {
+  "en": "Restored plans: {len_items}.",
+  "where": [
+   "tidy_cmd.py:304"
+  ]
+ },
+ "Озвучка отключена, сэр. Отвечаю текстом.": {
+  "en": "Voice is off, sir. I will answer with text.",
+  "where": [
+   "tts_cmd.py:7"
+  ]
+ },
+ "Озвучка включена, сэр.": {
+  "en": "Voice is on, sir.",
+  "where": [
+   "tts_cmd.py:13"
+  ]
+ },
+ "Отменил.": {
+  "en": "Cancelled.",
+  "where": [
+   "uia_click.py:205"
+  ]
+ },
+ "Сэр, кнопки «{word}» не вижу.": {
+  "en": "Sir, I don't see a '{word}' button.",
+  "where": [
+   "uia_click.py:144"
+  ]
+ },
+ "Сэр, таких кнопок {len_cands}, нажимать не буду. Подсвечиваю.": {
+  "en": "Sir, there are {len_cands} such buttons, I won't click. Highlighting.",
+  "where": [
+   "uia_click.py:147"
+  ]
+ },
+ "Нажал.": {
+  "en": "Clicked.",
+  "where": [
+   "uia_click.py:153"
+  ]
+ },
+ "Что нажать, сэр?": {
+  "en": "What should I click, sir?",
+  "where": [
+   "uia_click.py:164"
+  ]
+ },
+ "Нажать «{word}» в окне «{title__40}»? Скажите «подтверждаю нажатие».": {
+  "en": "Click '{word}' in the window '{title__40}'? Say 'confirm click'.",
+  "where": [
+   "uia_click.py:179"
+  ]
+ },
+ "Сэр, подтверждать нечего.": {
+  "en": "Sir, there is nothing to confirm.",
+  "where": [
+   "uia_click.py:189"
+  ]
+ },
+ "Сэр, окно сменилось, нажатие отменено.": {
+  "en": "Sir, the window changed, click cancelled.",
+  "where": [
+   "uia_click.py:197"
+  ]
+ },
+ "Сэр, не получилось нажать.": {
+  "en": "Sir, the click did not work.",
+  "where": [
+   "uia_click.py:156"
+  ]
+ },
+ "Сэр, важного в окне не вижу.": {
+  "en": "Sir, I see nothing important in the window.",
+  "where": [
+   "uia_cmd.py:216"
+  ]
+ },
+ "Сэр, что искать в окне?": {
+  "en": "Sir, what should I look for in the window?",
+  "where": [
+   "uia_cmd.py:231"
+  ]
+ },
+ "Сэр, «{word}» в окне не нашёл.": {
+  "en": "Sir, I didn't find '{word}' in the window.",
+  "where": [
+   "uia_cmd.py:240"
+  ]
+ },
+ "Смотрю на экран, сэр.": {
+  "en": "Looking at the screen, sir.",
+  "where": [
+   "vision.py:50"
+  ]
+ },
+ "Сэр, модуль зрения не инициализирован.": {
+  "en": "Sir, the vision module is not initialized.",
+  "where": [
+   "vision.py:45"
+  ]
+ },
+ "Сэр, это окно с паролями или банком, экран не читаю.": {
+  "en": "Sir, this is a window with passwords or banking, I'm not reading the screen.",
+  "where": [
+   "vision.py:48"
+  ]
+ },
+ "Не удалось сделать скриншот.": {
+  "en": "Could not take a screenshot.",
+  "where": [
+   "vision.py:56"
+  ]
+ },
+ "Сэр, на экране нет читаемого текста.": {
+  "en": "Sir, there is no readable text on the screen.",
+  "where": [
+   "vision.py:63"
+  ]
+ },
+ "Ошибка распознавания текста.": {
+  "en": "Text recognition error.",
+  "where": [
+   "vision.py:67"
+  ]
+ },
+ "Анализ экрана включён. Модель загрузится при первом запросе.": {
+  "en": "Screen analysis is on. The model will load on the first request.",
+  "where": [
+   "vlm_cmd.py:40"
+  ]
+ },
+ "Анализ экрана выключен.": {
+  "en": "Screen analysis is off.",
+  "where": [
+   "vlm_cmd.py:46"
+  ]
+ },
+ "Сэр. Анализ экрана {state}, модель {loaded}, {per}.": {
+  "en": "Sir. Screen analysis {state}, model {loaded}, {per}.",
+  "where": [
+   "vlm_cmd.py:54"
+  ]
+ },
+ "Не вижу подходящего окна, сэр.": {
+  "en": "I don't see a suitable window, sir.",
+  "where": [
+   "winmgr.py:149"
+  ]
+ },
+ "На какое окно переключиться?": {
+  "en": "Which window should I switch to?",
+  "where": [
+   "winmgr.py:176"
+  ]
+ },
+ "Не нахожу открытого окна «{target}».": {
+  "en": "I can't find an open window '{target}'.",
+  "where": [
+   "winmgr.py:180"
+  ]
+ },
+ "Windows не дала переключить окно.": {
+  "en": "Windows did not allow switching the window.",
+  "where": [
+   "winmgr.py:186"
+  ]
+ },
+ "На сколько поставить таймер?": {
+  "en": "For how long should I set the timer?",
+  "where": [
+   "commands.py"
+  ]
+ },
+ "На какое время поставить будильник?": {
+  "en": "For what time should I set the alarm?",
+  "where": [
+   "commands.py"
+  ]
+ },
+ "Через сколько минут выключить компьютер?": {
+  "en": "In how many minutes should I shut down the computer?",
+  "where": [
+   "commands.py"
+  ]
+ },
+ "Завершить работу Джарвиса? Скажите: подтверждаю.": {
+  "en": "Shut down Jarvis? Say: confirm.",
+  "where": [
+   "commands.py"
+  ]
+ },
+ "Выключить компьютер? Скажите: подтверждаю.": {
+  "en": "Shut down the computer? Say: confirm.",
+  "where": [
+   "commands.py"
+  ]
+ },
+ "Сэр, вы часто переключаетесь между окнами. Помочь с чем-то?": {
+  "en": "Sir, you are switching between windows a lot. Can I help with something?",
+  "where": [
+   "gen_voice.py:69"
+  ]
+ },
+ "Удалить точные дубликаты из памяти? Скажите: подтверждаю.": {
+  "en": "Delete exact duplicates from memory? Say: confirm.",
+  "where": [
+   "memory_review.py:317"
+  ]
+ },
+ "Завершить программу? Скажите: подтверждаю.": {
+  "en": "Close the program? Say: confirm.",
+  "where": [
+   "procman.py:284"
+  ]
+ },
+ "Перевести компьютер в сон? Скажите: подтверждаю.": {
+  "en": "Put the computer to sleep? Say: confirm.",
+  "where": [
+   "security.py:170"
+  ]
+ },
+ "Удалить все выполненные заметки? Скажите: подтверждаю.": {
+  "en": "Delete all completed notes? Say: confirm.",
+  "where": [
+   "tidy_cmd.py:331"
+  ]
+ },
+ "Удалить ВСЕ заметки? Скажите: подтверждаю.": {
+  "en": "Delete ALL notes? Say: confirm.",
+  "where": [
+   "tidy_cmd.py:332"
+  ]
+ },
+ "Удалить выполненные и просроченные планы? Скажите: подтверждаю.": {
+  "en": "Delete completed and overdue plans? Say: confirm.",
+  "where": [
+   "tidy_cmd.py:333"
+  ]
+ }
+}

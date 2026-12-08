@@ -166,6 +166,8 @@ def parse_russian_number(text):
     for word in sorted(words.keys(), key=len, reverse=True):
         num = words[word]
         text = text.replace(word, str(num))
+    if LANG != "ru":
+        text = __import__("lang_pack")._en_numbers(text)
     return text
 
 # ======================= ПРОГРАММЫ =======================
@@ -355,6 +357,9 @@ def _ru_form(n, one, few, many):
 def act_time():
     now = datetime.now()
     h, m = now.hour, now.minute
+    if LANG != "ru":
+        say_text(f"It is {h}:{m:02d}.")
+        return
     words = ["seichas", str(h), _ru_form(h, "chas", "chasa", "chasov")]   # 21 час, 22 часа, 5 часов
     if m > 0:
         words += [str(m), _ru_form(m, "minuta", "minuty", "minut")]       # 21 минута, 32 минуты, 15 минут
@@ -416,7 +421,8 @@ def act_timer(cmd: str):
         seconds, label = amount, _ru_form(amount, "секунду", "секунды", "секунд")
     else:
         seconds, label = amount * 60, _ru_form(amount, "минуту", "минуты", "минут")
-
+    if LANG != "ru":
+        label = ("hour" if "час" in unit else "second" if "сек" in unit else "minute") + ("" if amount == 1 else "s")
     # прежний таймер заменяем молча (раньше звучало «таймер отменён», и это путало)
     if _current_timer_thread and _current_timer_thread.is_alive():
         _timer_stop_signal()
@@ -461,6 +467,11 @@ def act_date():
     d = now.day
     m = now.month
     y = now.year
+    if LANG != "ru":
+        _MN = ["January","February","March","April","May","June","July","August",
+               "September","October","November","December"]
+        say_text(f"Today is {_MN[m-1]} {d}, {y}.")
+        return
     
     # Месяцы у нас закодированы как m1...m12
     month_file = f"m{m}"
@@ -1019,6 +1030,13 @@ ACTION_TITLES = {
     "open found": "открытие найденного файла",
 }
 
+try:
+    import lang_pack
+    COMMANDS = lang_pack.apply(COMMANDS)
+    LANG = (lambda: __import__("lang_pack")._lang())()
+except Exception as _e:
+    print("Языковой пакет не загружен:", repr(_e))
+
 def _titles(d):
     return {f.__name__.replace("act_", "").replace("_", " "): t for f, t in d.items()}
 
@@ -1065,6 +1083,7 @@ router = Router(
     confirm=_CONFIRM,
     # «закрой» срабатывает только в короткой фразе (до 3 слов), иначе «закрой дверь» нажмёт Alt+F4
     short_only={act_close_window, act_time, act_date},
+    short_words=(5 if str(__import__("settings").get("language") or "ru").lower() == "en" else 3),
     # команды со свободным текстом: могут быть длинными, но только если команда в начале фразы
     long_ok={act_remember, act_recall, act_note, act_find_file, act_deep,
          act_timer, act_alarm, act_shutdown_pc, act_web_search, browser.act_site_search, docs_cmd.act_docs_help, 
@@ -1080,6 +1099,9 @@ router = Router(
     smart_min_words=SMART_MIN_WORDS,
     log_path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "routing.log"),
 ) 
+if LANG != "ru":
+    router.CONFIRM_WORDS = set(router.CONFIRM_WORDS) | {"confirm", "confirmed", "yes", "proceed", "sure", "okay"}
+    router.CANCEL_WORDS = set(router.CANCEL_WORDS) | {"no", "cancel", "abort", "nope"}
 intent_layer = IntentLayer(
     find_action,
     {f.__name__: f for _, f in COMMANDS if callable(f)},
@@ -1159,7 +1181,7 @@ def handle(text: str) -> None:
         action = act_web_search
     if not (woke or listening or dialog) and action not in WAKE_ACTIONS:
         if action is not None:
-            print(f"(жду обращения: скажите «Джарвис, {cmd}»)")
+            print(f"(жду обращения: скажите «{WAKE_PHRASES[0].capitalize()}, {cmd}»)")
         return
     if not forced and cmd:
         plan = intent_layer.plan(cmd)

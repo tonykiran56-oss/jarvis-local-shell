@@ -23,6 +23,8 @@ if ROOT not in sys.path:
 os.chdir(ROOT)
 
 PHRASES = os.path.join(HERE, "phrases.txt")
+PHRASES_EN = os.path.join(HERE, "phrases_en.txt")
+CORE_ONLY = os.path.exists(os.path.join(HERE, ".core_only"))
 KNOWN = os.path.join(HERE, "known_overlaps.txt")
 
 
@@ -81,21 +83,21 @@ def norm_action(s):
 
 
 def check_table(cm):
-    fails, skipped = [], 0
-    partial = os.path.exists(os.path.join(HERE, ".core_only"))       # сборка только с ядром
+    fails = []
     known = {_name(a) for _, a in cm.COMMANDS}
-    for n, phrase, want in read_pairs(PHRASES):
-        if partial and norm_action(want) not in known:                # навык не входит в эту сборку
-            skipped += 1
-            continue
-        act = route(cm, phrase)
-        got = _name(act) if act else "-"
-        if got != norm_action(want):
-            fails.append(f"  phrases.txt:{n}  «{phrase}»  ожидалось {norm_action(want)}, получено {got}")
-    if skipped:
-        print(f"[таблица] пропущено (навыков нет в сборке): {skipped}")
+    files = [PHRASES]
+    if str(getattr(cm, "LANG", "ru")) == "en":
+        files.append(PHRASES_EN)
+    for path in files:
+        for n, phrase, want in read_pairs(path):
+            want_n = norm_action(want)
+            if CORE_ONLY and want_n != "-" and want_n not in known:
+                continue          # навык не входит в публичное ядро
+            act = route(cm, phrase)
+            got = _name(act) if act else "-"
+            if got != want_n:
+                fails.append(f"  {os.path.basename(path)}:{n}  «{phrase}»  ожидалось {want_n}, получено {got}")
     return fails
-
 
 def find_overlaps(cm):
     """-> (пересечения {(фраза, владелец, перехватчик)}, мёртвые {действие})."""
