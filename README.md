@@ -82,6 +82,19 @@ Russian is the default. For English commands and replies:
 
 The English pack (`lang\commands_en.json`, `lang\replies_en.json`) is bilingual for typed input; the speech recogniser listens to one language at a time. Replies are spoken by an English Windows voice (install "English (US)" speech in Windows settings). Not translated yet: the context follow-ups ("and tomorrow?") and texts that come from your notes, mail or the language model. Tests: `tests\phrases_en.txt`.
 
+## Skill groups (toolkit)
+
+More skills are published separately as groups in
+[jarvis-local-toolkit](https://github.com/tonykiran56-oss/jarvis-local-toolkit):
+`system`, `web`, `notes`, `voice`, `mail`. Install the core first, then add a group:
+
+    python install_group.py system --target C:\jarvis --apply --pip
+    python skills_manifest.py --lock
+    python tests\test_phrases.py
+
+The installer adds the group's skills to `skills_enabled.json` and its known overlaps
+to `tests\known_overlaps.txt`. Run it inside the activated venv.
+
 ### Troubleshooting
 
 | Message | Meaning / fix |

@@ -20,6 +20,7 @@ cfg_added.json
 cfg_changes.log
 skills_approved/
 skills_lock.json
+skills_enabled.json
 apps_config.json
 cluster.json
 phone.json
