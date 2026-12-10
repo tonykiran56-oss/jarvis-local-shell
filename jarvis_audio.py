@@ -34,8 +34,8 @@ SOUNDS = os.path.join(BASE_DIR, "sounds")
 TTS_BACKEND = "piper"  
 
 # Голос Piper (можете попробовать ru_RU-dmitri-medium или ru_RU-ruslan-medium)
-PIPER_MODEL = os.path.join(BASE_DIR, "piper", "ru_RU-ruslan-medium.onnx")
-#PIPER_MODEL = os.path.join(BASE_DIR, "piper", "ru_RU-denis-medium.onnx")
+#PIPER_MODEL = os.path.join(BASE_DIR, "piper", "ru_RU-ruslan-medium.onnx")
+PIPER_MODEL = os.path.join(BASE_DIR, "piper", "ru_RU-denis-medium.onnx")
 #PIPER_MODEL = os.path.join(BASE_DIR, "piper", "ru_RU-dmitri-medium.onnx")
 
 # Настройки для "солидности" голоса: 
