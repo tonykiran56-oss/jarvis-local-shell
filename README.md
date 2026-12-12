@@ -19,6 +19,14 @@ Speech goes in (Vosk), a router maps it to *whitelisted* actions, and every skil
 - **Observability.** A status strip shows what is busy; slow operations are logged.
 - **Regression tests for phrases.** `tests/test_phrases.py` checks that new skills do not hijack existing phrases and catches dead commands.
 
+## Core and persona
+
+The engine is a local, offline shell for Windows (Apache-2.0). It handles routing, memory, skill loading, whitelisted actions and security.
+
+"Jarvis" is only the default persona: the name you call and the wake words you use. The name is the `assistant_name` setting and the wake words are the `wake_words` setting in `settings.json` (see "Changing the wake word" below); both can be changed to anything else ("assistant", "computer", "atlas"...) without touching the engine's code. The default language-model prompts also use the name "Jarvis"; they can be overridden in `settings.json` too.
+
+The name "Jarvis" describes the idea of a personal assistant. This project does not claim it as a trademark and the software does not require it.
+
 ## What is in this repository
 
 The framework: command router, skill registry and manifest, dialogue context and follow-ups, macros, scenarios, configuration builder, memory (SQLite + optional vector search), status panel, optional local LLM bridge (llama.cpp server), and the core skills (`selftest`, `status_cmd`, `followup_cmd`, `ctx_cmd`, `more_cmd`, `memory_review`, `macros`, `scenario_cmd`).
