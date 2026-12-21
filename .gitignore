@@ -6,6 +6,7 @@
 .env
 settings.json
 secrets*
+!secrets_store.py
 *token*
 phone_ip.txt
 alerts_state.json

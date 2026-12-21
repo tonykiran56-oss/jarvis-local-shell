@@ -4,9 +4,9 @@ A local shell for your PC, inspired by the concept of J.A.R.V.I.S. **This projec
 
 **A local, offline voice-assistant framework for Windows, built around one rule: the model never runs code.**
 
-Speech goes in (Vosk), a router maps it to *whitelisted* actions, and every skill you load is hash-checked, versioned and reversible. Everything runs on your own machine: no cloud account, no telemetry. The network is used only for features you explicitly invoke (for example web search).
+Speech goes in (Vosk), a router maps it to *whitelisted* actions, and every skill you load is hash-checked, versioned and reversible. Everything runs on your own machine and needs no cloud account. The network is used only for features you explicitly invoke or enable (for example web search, Telegram, or the PC Agent link to the Android app).
 
-> **Status: Alpha.** The core starts and passes its phrase tests on a clean Windows install. Voice input and a spoken reply have been verified on one clean machine only. Expect rough edges. Voice commands are currently **Russian**.
+> **Status: Alpha.** The core starts and passes its phrase tests on clean Windows 10 installs. Voice input and a spoken reply have been verified on a small number of machines only. Expect rough edges. Voice commands are currently **Russian**. Ready-made builds (installer and portable zip) are on the [Releases](https://github.com/tonykiran56-oss/jarvis-local-shell/releases) page; they are marked pre-release and are **not code-signed**, so Windows SmartScreen will warn.
 
 ## Why it is different
 
@@ -31,11 +31,13 @@ The name "Jarvis" describes the idea of a personal assistant. This project does 
 
 The framework: command router, skill registry and manifest, dialogue context and follow-ups, macros, scenarios, configuration builder, memory (SQLite + optional vector search), status panel, optional local LLM bridge (llama.cpp server), and the core skills (`selftest`, `status_cmd`, `followup_cmd`, `ctx_cmd`, `more_cmd`, `memory_review`, `macros`, `scenario_cmd`).
 
-Not included (planned as separate packages): the larger toolkit of Windows skills (windows/processes, audio, browser, mail, screen reading), GUI panels (they use PySide6, LGPL-3.0), the orb visualisation, models, voices and installers.
+Also in the core: `pc_agent.py`, an optional, off-by-default HTTP link to the Sovereign Shell Android app (see "PC Agent" below).
+
+Not included in the source repository (shipped only in release builds or as separate packages): the larger toolkit of Windows skills (windows/processes, audio, browser, mail, screen reading), GUI panels (they use PySide6, LGPL-3.0), the orb visualisation, models, voices and installers.
 
 ## Requirements
 
-- Windows 10/11
+- Windows 10 (tested). Windows 11 has not been tested.
 - Python **3.13** from python.org (not the Microsoft Store build). Older 3.11-3.12 should work; newer versions may lack wheels for `pygame`.
 - A microphone and speakers for voice use
 - A [Vosk](https://alphacephei.com/vosk/models) speech model (not included, see step 5 below)
@@ -94,7 +96,7 @@ The English pack (`lang\commands_en.json`, `lang\replies_en.json`) is bilingual 
 
 More skills are published separately as groups in
 [jarvis-local-toolkit](https://github.com/tonykiran56-oss/jarvis-local-toolkit):
-`system`, `web`, `notes`, `voice`, `mail`, `wellbeing`. Install the core first, then add a group:
+`system`, `web`, `notes`, `voice`, `mail`, `wellbeing` (and `reminders` in the release builds; check the toolkit repository for what is published). Install the core first, then add a group:
 
     python install_group.py system --target C:\jarvis --apply --pip
     python skills_manifest.py --lock
@@ -117,6 +119,19 @@ to `tests\known_overlaps.txt`. Run it inside the activated venv.
 | `pip` cache permission error | Add `--no-cache-dir`. |
 
 Optional configuration: copy `examples/macros.example.json` to `macros.json` and `examples/scenarios.example.json` to `scenarios.json`.
+
+## PC Agent (link to the Android app)
+
+`pc_agent.py` lets the Sovereign Shell Android app (v8.0 and newer) send whitelisted commands and sync memory with this PC. **It is off by default.** Enable it in *Settings -> Smartphone -> PC Agent*, generate and save a token, choose the address and restart the assistant.
+
+- The token is stored only in the Windows DPAPI store (`%APPDATA%\Jarvis\secrets.bin`), never in `settings.json`, code or logs.
+- It listens on **one** address you choose: this PC only (127.0.0.1), your home network adapter, or Tailscale. It never binds to `0.0.0.0`, and it accepts clients only from loopback, private or Tailscale ranges.
+- Token comparison is constant-time; 5 wrong tokens ban the client for 5 minutes.
+- Commands pass the same whitelist as the phone queue (`phone.json`, field `allow`, prefix match, max 80 characters) plus a hard deny list (shutdown, reboot, delete, "press", passwords, powershell, kill process). Nothing is ever executed from model output.
+- PC memory (`memory.db`) is opened read-only; the phone's entries are stored separately in `output\phone_memory.json`.
+- Traffic is plain HTTP: use a home network or Tailscale, not a public network.
+
+Endpoints: `GET /health`, `GET /api/v1/memory`, `POST /api/v1/memory/sync`, `POST /api/v1/command`. Tests: `tests\test_pc_agent.py`.
 
 ## Extending
 
@@ -143,11 +158,11 @@ See `AGENTS.md` for the architecture and the rules a contributor (human or AI) m
 - Windows only; speech recognition quality depends on the small Vosk model.
 - Russian by default; an English pack is included (see "English"), other languages are not done. Docs are mostly Russian.
 - The core alone has 154 commands; most everyday Windows control lives in the (unpublished) toolkit.
-- No installer yet.
+- Installer and portable builds exist as pre-release (unsigned, Windows 10 only).
 
 ## Roadmap
 
-Toolkit packages, installer/portable build (with language choice), two-language recognition, hardening and more tests.
+Toolkit packages, code-signed installer, language choice in the installer, two-language recognition, Windows 11 testing, hardening and more tests.
 
 ## Free and paid
 
@@ -173,4 +188,4 @@ Tony Kiran, independent AI systems architect. Questions and bug reports: GitHub 
 
 ## По-русски (кратко)
 
-Jarvis Local Shell - локальный голосовой ассистент для Windows, работающий полностью офлайн. Главный принцип: модель ничего не исполняет. Распознавание речи (Vosk) ведёт к действиям из белого списка, навыки проверяются по хешам и откатываются, опасные действия требуют подтверждения. Макросы, сценарии и сайты задаются JSON и добавляются через `jarvis_cfg.py`. Это Alpha: ядро запускается на чистом Windows, голосовой ввод и ответ проверены на одной чистой машине, возможны шероховатости. Установка: раздел «Install and first run» (модель Vosk нужно скачать отдельно). Подробная справка по командам: `README_КОМАНДЫ.md`, архитектура: `AGENTS.md`.
+Jarvis Local Shell - локальный голосовой ассистент для Windows, работающий полностью офлайн. Главный принцип: модель ничего не исполняет. Распознавание речи (Vosk) ведёт к действиям из белого списка, навыки проверяются по хешам и откатываются, опасные действия требуют подтверждения. Макросы, сценарии и сайты задаются JSON и добавляются через `jarvis_cfg.py`. Это Alpha: ядро запускается на чистом Windows, голосовой ввод и ответ проверены на одной чистой машине, возможны шероховатости. Установка: готовый установщик и portable-архив на странице Releases (pre-release, без цифровой подписи) или раздел «Install and first run» (модель Vosk нужно скачать отдельно). Связь с приложением Android: PC Agent (по умолчанию выключен, раздел «PC Agent»). Подробная справка по командам: `README_КОМАНДЫ.md`, архитектура: `AGENTS.md`.
