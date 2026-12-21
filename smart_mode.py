@@ -50,7 +50,7 @@ CODE_MODEL_FILE = ""       # пусто = искать файл с 8b в models\
 PORT = 5001
 URL = f"http://127.0.0.1:{PORT}"
 GENKEY = "JARVIS_SMART"
-THREADS = 12               # потоков CPU; для E5-2680 v4 разумно 8–12
+THREADS = settings.auto_threads() if settings and hasattr(settings, "auto_threads") else 4   # запасное значение: физические ядра
 CONTEXT = 3072             # обычный профиль
 CODE_CONTEXT = 6144        # профиль кода: места хватает и на длинные рассуждения
 MAX_TOKENS = 120           # длина обычного ответа (≈ 2–3 предложения)
@@ -929,8 +929,14 @@ class SmartMode:
                                          temperature=0.3 if code else 0.7)
                 finally:
                     self._streaming = False
+            if not deep and not self._abort and (raw is None or not clean(raw, 420)):
+                # холодный старт мог вернуть пустоту: один повтор, прежде чем сдаваться
+                print("[Умный режим] пустой ответ, повторяю запрос один раз")
+                raw = self._generate(prompt, CODE_MAX_TOKENS if code else (LONG_MAX_TOKENS if is_long else MAX_TOKENS),
+                                     ctx, CODE_GEN_TIMEOUT if code else GEN_TIMEOUT,
+                                     temperature=0.3 if code else 0.7)
             if raw is None:
-                return False, "Не получилось получить ответ от модели."
+                return False, "Модель не ответила: возможно, не хватает памяти или мощности процессора."
             self.last_used = time.time()
             if self._abort:  # частичный ответ после «хватит» не сохраняем
                 return False, "Ответ прерван."

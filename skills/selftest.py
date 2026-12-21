@@ -20,10 +20,10 @@ try:
     from jarvis_audio import say_text
 except Exception:
     def say_text(t, *a, **k):
-        print("Джарвис:", t)
+        print("Ассистент:", t)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OK, WARN, FAIL = "OK", "WARN", "FAIL"
+OK, WARN, FAIL, INFO = "OK", "WARN", "FAIL", "INFO"   # INFO: не ошибка (необязательное не установлено)
 
 CORE_MODULES = ("vosk", "sounddevice", "numpy", "requests", "psutil")
 OPTIONAL_MODULES = ("pycaw", "comtypes", "keyboard", "win32api", "PySide6", "rapidocr_onnxruntime", "huggingface_hub")
@@ -65,7 +65,7 @@ def check_modules():
         out.append(_res(OK if importlib.util.find_spec(m) else FAIL, f"модуль {m}"))
     for m in OPTIONAL_MODULES:
         if not importlib.util.find_spec(m):
-            out.append(_res(WARN, f"модуль {m}", "не установлен (часть навыков не заработает)"))
+            out.append(_res(INFO, f"модуль {m}", "не установлен (необязательный: часть навыков недоступна)"))
     return out
 
 
@@ -76,7 +76,7 @@ def check_json(base=BASE_DIR):
         err = _json_ok(path)
         if err == "нет файла":
             if name in ("settings.json", "macros.json"):
-                out.append(_res(WARN, name, err))
+                out.append(_res(INFO, name, "нет файла (создаётся при первом сохранении настроек)"))
         elif err:
             out.append(_res(FAIL, name, err))
     return out
@@ -90,13 +90,14 @@ def check_paths(base=BASE_DIR, find_model=None, find_kobold=None):
         if find_model:
             path = find_model(prof)
             if not path:
-                out.append(_res(FAIL, label, "не найдена"))
+                out.append(_res(INFO, label, "не установлена (необязательно): Настройки → Системные → «Модели»"))
             elif not os.path.isfile(path):   # у битой ссылки isfile = False
                 out.append(_res(FAIL, label, f"путь не существует или ссылка битая: {path}"))
             else:
                 out.append(_res(OK, label, f"{os.path.basename(path)}, {os.path.getsize(path) / 1e9:.1f} ГБ"))
     if find_kobold:
-        out.append(_res(OK if find_kobold() else FAIL, "KoboldCpp (exe)"))
+        out.append(_res(OK, "KoboldCpp (exe)") if find_kobold() else
+                    _res(INFO, "KoboldCpp (exe)", "не установлен (нужен для умного режима): Настройки → Системные → «Модели»"))
     try:
         os.makedirs(os.path.join(base, "output"), exist_ok=True)
         probe = os.path.join(base, "output", ".selftest_probe")
@@ -142,6 +143,8 @@ def check_sounds(base=BASE_DIR):
                     pass
     used = {n: f for n, f in used.items() if n not in ("имя", "имя_файла")}
     missing = sorted((n, f) for n, f in used.items() if n.lower() not in have)
+    if missing and not (have & {n.lower() for n in used}):
+        return [_res(INFO, "записанные фразы", "в этой сборке их нет: ответы озвучивает голос Piper")]
     if missing:
         shown = ", ".join(f"{n} ({f})" for n, f in missing[:8])
         return [_res(WARN, "записанные фразы", f"нет файлов для {len(missing)} из {len(used)}: {shown}")]
@@ -170,7 +173,7 @@ def _port_open(host, port, timeout=1.5):
 
 def check_services(cluster_config=None, rpc_reachable=None):
     out = []
-    out.append(_res(OK if _port_open("127.0.0.1", 8085) else WARN, "LibreHardwareMonitor (localhost:8085)",
+    out.append(_res(OK if _port_open("127.0.0.1", 8085) else INFO, "LibreHardwareMonitor (localhost:8085)",
                     "" if _port_open("127.0.0.1", 8085) else "не запущен: температуры недоступны"))
     if cluster_config:
         cfg, why = cluster_config()
@@ -186,7 +189,7 @@ def check_services(cluster_config=None, rpc_reachable=None):
 def check_memory(base=BASE_DIR):
     path = os.path.join(base, "memory.db")
     if not os.path.exists(path):
-        return [_res(WARN, "memory.db", "нет файла")]
+        return [_res(INFO, "memory.db", "нет файла (создаётся, когда ассистент что-то запомнит)")]
     try:
         con = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=2)
         n = con.execute("select count(*) from sqlite_master where type='table'").fetchone()[0]
@@ -266,12 +269,14 @@ def run_all(cmd_mod=None, smart_mod=None, base=BASE_DIR, mic_name="USB"):
 
 def format_report(results):
     stamp = time.strftime("%Y-%m-%d %H:%M:%S")
-    lines = [f"Самопроверка Джарвиса, {stamp}", ""]
+    lines = [f"Самопроверка, {stamp}", ""]
     for status, name, text in results:
         lines.append(f"[{status:4}] {name}" + (f": {text}" if text else ""))
     n_warn = sum(1 for r in results if r[0] == WARN)
     n_fail = sum(1 for r in results if r[0] == FAIL)
-    lines += ["", f"Итого: проверок {len(results)}, предупреждений {n_warn}, ошибок {n_fail}"]
+    n_info = sum(1 for r in results if r[0] == INFO)
+    lines += ["", f"Итого: проверок {len(results)}, предупреждений {n_warn}, ошибок {n_fail}"
+                  + (f", сведений {n_info}" if n_info else "")]
     return "\n".join(lines), n_warn, n_fail
 
 

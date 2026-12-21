@@ -45,6 +45,7 @@ def _model_path():
     if lang != "ru" and os.path.isdir("model_" + lang):
         return "model_" + lang
     return "model"
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 MODEL_PATH = _model_path()
 SetLogLevel(-1)
 audio_q = queue.Queue()
@@ -206,6 +207,15 @@ def main():
         pass
     except Exception as e:
         print("[телефон] очередь не запущена:", repr(e))
+    try:
+        import pc_agent  # связь с Android-приложением (по умолчанию выключено в настройках)
+        ok, msg = pc_agent.start(lambda cmd: worker.submit(WAKE_PHRASES[0] + " " + cmd, "телефон"))
+        if ok or "выключен" not in msg:
+            print("[pc agent]", msg)
+    except ImportError:
+        pass
+    except Exception as e:
+        print("[pc agent] не запущен:", repr(e))
     try:
         if settings.get("smart_autostart"):  # модель при этом загрузится только при первом вопросе
             from smart_mode import smart

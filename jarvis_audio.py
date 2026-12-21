@@ -9,13 +9,24 @@ from pygame import mixer  # pip install pygame
 
 
 def _init_mixer(retries: int = 30, delay: float = 2.0) -> None:
-    for _ in range(retries):
+    """После включения ПК звуковое устройство бывает не готово: пробуем несколько раз.
+    Сообщаем редко (не каждые 2 секунды). Устройства так и нет: работаем без звука, а не падаем."""
+    err = None
+    for i in range(retries):
         try:
             mixer.init()
             return
         except Exception as e:
-            print("Звуковое устройство не готово, жду...", e)
+            err = e
+            if i % 10 == 0:
+                print(f"Звуковое устройство не готово, жду... ({e})")
             time.sleep(delay)
+    print("Звуковое устройство не найдено: продолжаю без звука (текст остаётся в консоли).", err)
+    os.environ["SDL_AUDIODRIVER"] = "dummy"
+    try:
+        mixer.quit()
+    except Exception:
+        pass
     mixer.init()
 
 
@@ -49,6 +60,15 @@ def _setting(key, default):
         return settings.get(key) or default
     except Exception:
         return default
+
+
+def label() -> str:
+    """Имя ассистента для подписи в консоли (settings.json: assistant_name), без жёсткого «Джарвис»."""
+    try:
+        import settings
+        return str(settings.get("assistant_name") or "").strip() or "Ассистент"
+    except Exception:
+        return "Ассистент"
 
 
 def tts_enabled() -> bool:
@@ -127,7 +147,7 @@ def _play(path: str) -> None:
 
 def say_file(name: str, text_backup: str = "") -> None:
     if not tts_enabled():
-        print("Джарвис:", text_backup or name)
+        print(f"{label()}:", text_backup or name)
         return
     if _non_ru() and text_backup and text_backup.strip():
         say_text(text_backup)      # записанные .wav русские: в английском режиме говорим текстом
@@ -142,10 +162,10 @@ def say_file(name: str, text_backup: str = "") -> None:
         if text_backup and text_backup.strip():
             say_text(text_backup)          # say_text сам печатает и озвучивает
         else:
-            print("Джарвис:", name)
+            print(f"{label()}:", name)
             print(f"[звук] нет файла {name}.wav и нет запасного текста")
         return
-    print("Джарвис:", text_backup or name)
+    print(f"{label()}:", text_backup or name)
     _note_said(text_backup or name)
     with _lock:
         _cancel.clear()
@@ -432,7 +452,7 @@ def say_text(text: str, emotion: str = "neutral") -> None:
     if rec:                      # постоянная фраза есть в записи: играем её (голос fish.audio), а не Piper
         say_file(rec, text)
         return
-    print("Джарвис:", text)
+    print(f"{label()}:", text)
     _note_said(text)
     if not tts_enabled():
         return

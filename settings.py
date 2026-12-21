@@ -19,16 +19,42 @@ SCHEDULE_TASK = "WorkMode"   # имя задачи в Планировщике W
 WORK_CATEGORIES = ["Новости", "Аналитика", "TON", "TON-приложения", "Новые проекты",
                    "Персоны и компании", "Airdrops", "DePIN"]
 
+def _name_at_start() -> str:
+    """Имя ассистента из settings.json для стандартных промптов (смена имени вступает в силу после перезапуска)."""
+    try:
+        with open(SETTINGS_FILE, encoding="utf-8") as f:
+            n = " ".join(str(json.load(f).get("assistant_name", "")).split())[:40]
+        return n or "Ассистент"
+    except (OSError, ValueError, AttributeError):
+        return "Ассистент"
+
+
+_NAME = _name_at_start()
+
+
+def auto_threads() -> int:
+    """Потоков для модели по умолчанию: число физических ядер (не больше 12). Лишние потоки только замедляют."""
+    n = 0
+    try:
+        import psutil
+        n = psutil.cpu_count(logical=False) or 0
+    except Exception:
+        pass
+    if not n:
+        n = max(1, (os.cpu_count() or 2) // 2)
+    return max(1, min(12, n))
+
 # Основные промпты. Пустое значение в settings.json = брать эти (так улучшения по умолчанию не теряются).
 DEFAULT_PROMPT_SHORT = (
-    "Ты Джарвис, голосовой помощник и умный собеседник. Обращайся к пользователю «сэр»: "
+    f"Ты {_NAME}, голосовой помощник и умный собеседник. Обращайся к пользователю «сэр»: "
     "это только стиль общения, на самом деле ты универсальный ассистент и отвечаешь на любые "
     "вопросы: быт, кулинария и рецепты, техника, программирование, наука, здоровье, деньги. "
     "Никогда не отказывайся отвечать, ссылаясь на свою роль или «специализацию». "
     "Пиши по-русски, без иероглифов и китайского текста. "
+    "Ты локальный ассистент на компьютере пользователя. Не утверждай, что тебя создала какая-либо компания. "
     "Если не знаешь ответа, так и скажи.")
 DEFAULT_PROMPT_FULL = (
-    "Ты Джарвис, продвинутый голосовой помощник и аналитик. Обращайся к пользователю «сэр»: это стиль "
+    f"Ты {_NAME}, продвинутый голосовой помощник и аналитик. Обращайся к пользователю «сэр»: это стиль "
     "общения, а по сути ты универсальный эксперт: программирование, техника, наука, финансы, крипторынок, быт. "
     "Рассуждай последовательно и проверяй себя. Не выдумывай факты, цифры и ссылки: если данных не хватает, "
     "скажи об этом и предложи, что уточнить. Никогда не отказывайся отвечать, ссылаясь на свою роль. "
@@ -42,7 +68,7 @@ SCHEMA = {
     "wake_words": ("ассистент, помощник, ты тут, ты здесь, ты спишь", "str"),   # слова пробуждения через запятую; первое = основное имя
     "small_model": ("", "str"),                 # пусто = искать автоматически (Qwen3 4B в models)
     "big_model": ("", "str"),                   # пусто = искать автоматически (8B в models\work)
-    "threads": (12, "int", 1, 32),
+    "threads": (auto_threads(), "int", 1, 32),    # по умолчанию = физические ядра этого ПК
     "context": (3072, "int", 1024, 16384),
     "code_context": (6144, "int", 2048, 16384),
     "idle_minutes": (10, "int", 1, 240),
@@ -54,12 +80,12 @@ SCHEMA = {
     "work_max_age_hours": (30, "int", 6, 168),
     "work_max_per_category": (8, "int", 1, 30),
     "work_threads": (10, "int", 1, 32),
-    "work_send_tg": (True, "bool"),
+    "work_send_tg": (False, "bool"),
     "work_categories": ({}, "dict"),            # название -> включена ли (нет в списке = включена)
-    "work_pools": (True, "bool"),
+    "work_pools": (False, "bool"),            # сетевой запрос (GeckoTerminal): по умолчанию выключено
     "work_pools_min_liq": (5000, "int", 0, 1_000_000),
     # срочные оповещения
-    "alerts_enabled": (True, "bool"),
+    "alerts_enabled": (False, "bool"),        # сетевые проверки: по умолчанию выключено
     "alerts_interval_min": (90, "int", 15, 720),
     "alerts_quiet_start": (0, "int", 0, 23),
     "alerts_quiet_end": (7, "int", 0, 23),
@@ -70,8 +96,12 @@ SCHEMA = {
     "piper_speed": (1.05, "float", 0.7, 1.6),   # больше = медленнее
     "mic_name": ("USB", "str"),
     # смартфон
-    "tg_enabled": (True, "bool"),
-    "sync_enabled": (True, "bool"),
+    "tg_enabled": (False, "bool"),           # Telegram включается, когда пользователь ввёл токен
+    "sync_enabled": (False, "bool"),         # синхронизация с телефоном: нужен sync_phone.json
+    # PC Agent (связь с Android-приложением); токен хранится не здесь, а в secrets_store (PC_AGENT_TOKEN)
+    "pc_agent_enabled": (False, "bool"),
+    "pc_agent_bind": ("local", "choice", ("local", "lan", "tailscale")),
+    "pc_agent_port": (8765, "int", 1024, 65535),
     # почта (Gmail, только чтение); логин и пароль приложения хранятся не здесь, а в secrets_store
     "mail_filter": ("important", "choice", ("important", "primary", "all")),
     "mail_subjects": (True, "bool"),            # зачитывать темы писем вслух
@@ -95,6 +125,11 @@ SCHEMA = {
     "pro_endday": (True, "bool"), "pro_endday_time": ("18:00", "times"),
     "pro_late": (True, "bool"), "pro_late_hour": (23, "int", 18, 23),
     "pro_mail": (False, "bool"),
+    # наблюдение за компьютером: по умолчанию ВЫКЛЮЧЕНО, включается пользователем (вкладка «Напоминания»)
+    "pro_events": (False, "bool"),          # шина событий: ошибки в окнах, находки анализа экрана (vlm)
+    "pro_events_window": (False, "bool"),   # читать текст активного окна (UI Automation)
+    "pro_pilot": (False, "bool"),           # «пилот»: подсказки по тому, чем вы заняты
+    "pro_proc": (False, "bool"),            # наблюдение за процессами (голос и output\watch.log)
     # промпт
     "system_prompt_short": ("", "text"),        # основной промпт малой модели (4B, умный режим); пусто = стандартный
     "system_prompt_full": ("", "text"),         # основной промпт большой модели (8B: код, «подумай глубже»)

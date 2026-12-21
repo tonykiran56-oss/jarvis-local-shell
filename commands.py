@@ -65,7 +65,7 @@ import skills_manifest
 import web_search
 import memory_db
 from procutil import INSTANCE_LOCK, NO_WINDOW, kill_pid_tree, lock_active, lock_pid
-from jarvis_audio import is_speaking, say_file, say_text, stop_speaking
+from jarvis_audio import is_speaking, say_file, say_text, stop_speaking, label
 from smart_mode import smart
 from smart_mode import _s as _setting
 from router import Router
@@ -368,7 +368,7 @@ def act_time():
     if m > 0:
         spoken += f" {m} {_ru_form(m, 'минута', 'минуты', 'минут')}"
     say_assembled(words, spoken)
-    print("Джарвис:", f"Сейчас {h}:{m:02d}")    
+    print(f"{label()}:", f"Сейчас {h}:{m:02d}")    
 
 
 _TIMER_CANCEL_STEMS = ("отмен", "отключ", "останов", "сброс", "убер", "убир")
@@ -483,7 +483,7 @@ def act_date():
             "августа", "сентября", "октября", "ноября", "декабря"]
     spoken = f"Сегодня {d} {_gen[m - 1]} {y} года"
     say_assembled(words, spoken)
-    print("Джарвис:", f"Сегодня {d} числа, {m} месяца {y} года")
+    print(f"{label()}:", f"Сегодня {d} числа, {m} месяца {y} года") 
     
 # ======================= СВОДКА И СТАТУС =======================
 def get_latest_digest():
@@ -729,7 +729,7 @@ def _answer_worker(question, epoch, deep=False):
     emotion = detect_emotion(question)
 
     # 1. Если модель не запущена, сообщаем и загружаем
-    if not smart.ready():
+    if not smart.ready_for(question):
         say_file("Загружаю сэр", "Загружаю умный режим, подождите.")
 
     # 2. Сфера «думает»
@@ -1181,7 +1181,7 @@ def handle(text: str) -> None:
         action = act_web_search
     if not (woke or listening or dialog) and action not in WAKE_ACTIONS:
         if action is not None:
-            print(f"(жду обращения: скажите «{WAKE_PHRASES[0].capitalize()}, {cmd}»)")
+            print(f"(жду обращения: скажите «{WAKE_PHRASES[0].capitalize()}, {' '.join(cmd.split()[:3])}»)")
         return
     if not forced and cmd:
         plan = intent_layer.plan(cmd)
