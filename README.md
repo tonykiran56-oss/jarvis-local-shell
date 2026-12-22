@@ -1,4 +1,6 @@
-# Jarvis Local Shell
+# Sovereign Shell (core)
+
+*Formerly published as "Jarvis Local Shell". The repository name `jarvis-local-shell` is kept for now.*
 
 A local shell for your PC, inspired by the concept of J.A.R.V.I.S. **This project is not affiliated with Marvel or Disney.**
 
@@ -122,12 +124,12 @@ Optional configuration: copy `examples/macros.example.json` to `macros.json` and
 
 ## PC Agent (link to the Android app)
 
-`pc_agent.py` lets the Sovereign Shell Android app (v8.0 and newer) send whitelisted commands and sync memory with this PC. **It is off by default.** Enable it in *Settings -> Smartphone -> PC Agent*, generate and save a token, choose the address and restart the assistant.
+`pc_agent.py` lets the Sovereign Shell Android app (v10.0 and newer; tested with v9.0 to v10.1) send whitelisted commands and sync memory with this PC. **It is off by default.** In the release builds, enable it in *Settings -> Smartphone -> PC Agent*, generate and save a token, choose the address and restart the assistant. The settings window is not part of this source repository; a command-line way to set the token for the source-only core is planned.
 
 - The token is stored only in the Windows DPAPI store (`%APPDATA%\Jarvis\secrets.bin`), never in `settings.json`, code or logs.
 - It listens on **one** address you choose: this PC only (127.0.0.1), your home network adapter, or Tailscale. It never binds to `0.0.0.0`, and it accepts clients only from loopback, private or Tailscale ranges.
 - Token comparison is constant-time; 5 wrong tokens ban the client for 5 minutes.
-- Commands pass the same whitelist as the phone queue (`phone.json`, field `allow`, prefix match, max 80 characters) plus a hard deny list (shutdown, reboot, delete, "press", passwords, powershell, kill process). Nothing is ever executed from model output.
+- Commands pass the same whitelist as the phone queue (`phone.json`, field `allow`, prefix match, max 80 characters; a default `phone.json` with a short list of 22 read-only and media phrases is created on first use, extend `allow` yourself) plus a hard deny list (shutdown, reboot, delete, "press", passwords, powershell, kill process). Nothing is ever executed from model output.
 - PC memory (`memory.db`) is opened read-only; the phone's entries are stored separately in `output\phone_memory.json`.
 - Traffic is plain HTTP: use a home network or Tailscale, not a public network.
 
@@ -188,4 +190,4 @@ Tony Kiran, independent AI systems architect. Questions and bug reports: GitHub 
 
 ## По-русски (кратко)
 
-Jarvis Local Shell - локальный голосовой ассистент для Windows, работающий полностью офлайн. Главный принцип: модель ничего не исполняет. Распознавание речи (Vosk) ведёт к действиям из белого списка, навыки проверяются по хешам и откатываются, опасные действия требуют подтверждения. Макросы, сценарии и сайты задаются JSON и добавляются через `jarvis_cfg.py`. Это Alpha: ядро запускается на чистом Windows, голосовой ввод и ответ проверены на одной чистой машине, возможны шероховатости. Установка: готовый установщик и portable-архив на странице Releases (pre-release, без цифровой подписи) или раздел «Install and first run» (модель Vosk нужно скачать отдельно). Связь с приложением Android: PC Agent (по умолчанию выключен, раздел «PC Agent»). Подробная справка по командам: `README_КОМАНДЫ.md`, архитектура: `AGENTS.md`.
+Sovereign Shell (core, ранее Jarvis Local Shell) - локальный голосовой ассистент для Windows, работающий полностью офлайн. Главный принцип: модель ничего не исполняет. Распознавание речи (Vosk) ведёт к действиям из белого списка, навыки проверяются по хешам и откатываются, опасные действия требуют подтверждения. Макросы, сценарии и сайты задаются JSON и добавляются через `jarvis_cfg.py`. Это Alpha: ядро запускается на чистом Windows, голосовой ввод и ответ проверены на одной чистой машине, возможны шероховатости. Установка: готовый установщик и portable-архив на странице Releases (pre-release, без цифровой подписи) или раздел «Install and first run» (модель Vosk нужно скачать отдельно). Связь с приложением Android: PC Agent (по умолчанию выключен, раздел «PC Agent»). Подробная справка по командам: `README_КОМАНДЫ.md`, архитектура: `AGENTS.md`.
