@@ -1,6 +1,6 @@
 # NOTICE
 
-Jarvis Local Shell
+Sovereign Shell (repository name: jarvis-local-shell; the name Jarvis is a former working name)
 Copyright 2026 Tony Kiran
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
@@ -19,5 +19,6 @@ Licensed under the Apache License, Version 2.0 (see LICENSE).
 | PySide6 (Qt) | окна и панели (НЕ входит в ядро) | LGPL-3.0: при распространении сборки нужны тексты лицензий и замена библиотек Qt пользователем |
 | LibreHardwareMonitor | датчики | MPL-2.0 (не включать, только ссылка) |
 | pygame | звук | LGPL-2.1 |
+| Голоса Piper ru_RU denis / dmitri | предзаписанные фразы в «Коробке» | CC0 по карточкам моделей; dmitri дообучен от базы Hi-Fi TTS (CC BY 4.0, нужна атрибуция): проверьте карточки перед распространением |
 
 Полный рабочий список: THIRD_PARTY_LICENSES.md.

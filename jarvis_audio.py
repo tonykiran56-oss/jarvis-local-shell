@@ -449,7 +449,7 @@ def say_text(text: str, emotion: str = "neutral") -> None:
     except Exception:
         pass
     rec = _recorded_for(text)
-    if rec:                      # постоянная фраза есть в записи: играем её (голос fish.audio), а не Piper
+    if rec:                      # постоянная фраза есть в записи: играем запись пользователя, а не Piper
         say_file(rec, text)
         return
     print(f"{label()}:", text)
