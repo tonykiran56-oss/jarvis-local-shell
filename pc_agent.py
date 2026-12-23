@@ -506,3 +506,64 @@ def export_memory(base=BASE_DIR):
     except OSError as e:
         return False, f"Экспорт не удался: {type(e).__name__}"
     return True, f"Экспорт: фактов ПК {len(pc)}, записей телефона {len(ph)} -> output\\memory_export.json"
+
+
+# ---------- командная строка (для исходников без окна настроек) ----------
+USAGE = ("python pc_agent.py token            создать токен и сохранить в защищённое хранилище (показывается один раз)\n"
+         "python pc_agent.py delete-token     удалить токен\n"
+         "python pc_agent.py enable [local|lan|tailscale] [порт]   включить в settings.json (по умолчанию lan 8765)\n"
+         "python pc_agent.py disable          выключить\n"
+         "python pc_agent.py status | check | export")
+
+
+def _cli(argv):
+    cmd = argv[0] if argv else "status"
+    if cmd == "token":
+        import secrets_store
+        t = generate_token()
+        secrets_store.set(TOKEN_NAME, t)
+        print("Токен сохранён в защищённом хранилище Windows (не в settings.json).")
+        print("Введите его в приложении на телефоне. Показывается один раз:\n")
+        print(t)
+        print("\nПерезапустите ассистента.")
+        return 0
+    if cmd == "delete-token":
+        import secrets_store
+        secrets_store.delete(TOKEN_NAME)
+        print("Токен удалён.")
+        return 0
+    if cmd in ("enable", "disable"):
+        import settings
+        if cmd == "disable":
+            settings.save({"pc_agent_enabled": False})
+            print("PC Agent выключен. Перезапустите ассистента.")
+            return 0
+        mode = argv[1] if len(argv) > 1 else "lan"
+        try:
+            port = int(argv[2]) if len(argv) > 2 else 8765
+        except ValueError:
+            port = 0
+        if mode not in ("local", "lan", "tailscale") or not 1024 <= port <= 65535:
+            print("Режим: local, lan или tailscale; порт 1024-65535.\n" + USAGE)
+            return 2
+        settings.save({"pc_agent_enabled": True, "pc_agent_bind": mode, "pc_agent_port": port})
+        print(f"PC Agent включён: {mode}, порт {port}. Теперь задайте токен (token) и перезапустите ассистента.")
+        return 0
+    if cmd == "check":
+        ok, msg = self_check()
+        print(msg)
+        return 0 if ok else 1
+    if cmd == "export":
+        ok, msg = export_memory()
+        print(msg)
+        return 0 if ok else 1
+    if cmd == "status":
+        print(status_text())
+        return 0
+    print(USAGE)
+    return 2
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(_cli(sys.argv[1:]))

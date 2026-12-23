@@ -124,12 +124,12 @@ Optional configuration: copy `examples/macros.example.json` to `macros.json` and
 
 ## PC Agent (link to the Android app)
 
-`pc_agent.py` lets the Sovereign Shell Android app (v10.0 and newer; tested with v9.0 to v10.1) send whitelisted commands and sync memory with this PC. **It is off by default.** In the release builds, enable it in *Settings -> Smartphone -> PC Agent*, generate and save a token, choose the address and restart the assistant. The settings window is not part of this source repository; a command-line way to set the token for the source-only core is planned.
+`pc_agent.py` lets the Sovereign Shell Android app (v10.0 and newer; tested with v9.0 to v10.1) send whitelisted commands and sync memory with this PC. **It is off by default.** In the release builds, enable it in *Settings -> Smartphone -> PC Agent*, generate and save a token, choose the address and restart the assistant. The settings window is not part of this source repository; for the source-only core use the command line: `python pc_agent.py enable lan 8765`, then `python pc_agent.py token` (the token is stored in the Windows DPAPI store and shown once), restart the assistant, check with `python pc_agent.py check` (also: `status`, `disable`, `delete-token`, `export`).
 
 - The token is stored only in the Windows DPAPI store (`%APPDATA%\Jarvis\secrets.bin`), never in `settings.json`, code or logs.
 - It listens on **one** address you choose: this PC only (127.0.0.1), your home network adapter, or Tailscale. It never binds to `0.0.0.0`, and it accepts clients only from loopback, private or Tailscale ranges.
 - Token comparison is constant-time; 5 wrong tokens ban the client for 5 minutes.
-- Commands pass the same whitelist as the phone queue (`phone.json`, field `allow`, prefix match, max 80 characters; a default `phone.json` with a short list of 22 read-only and media phrases is created on first use, extend `allow` yourself) plus a hard deny list (shutdown, reboot, delete, "press", passwords, powershell, kill process). Nothing is ever executed from model output.
+- Commands pass the same whitelist as the phone queue (`phone.json`, field `allow`, prefix match, max 80 characters; a default `phone.json` with a short list of 22 read-only and media phrases is created on first use, extend `allow` yourself; `examples/phone.example.json` is a longer list of about 90 safe phrases: copy it over `phone.json` if you want it) plus a hard deny list (shutdown, reboot, delete, "press", passwords, powershell, kill process). Nothing is ever executed from model output.
 - PC memory (`memory.db`) is opened read-only; the phone's entries are stored separately in `output\phone_memory.json`.
 - Traffic is plain HTTP: use a home network or Tailscale, not a public network.
 

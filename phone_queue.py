@@ -33,7 +33,9 @@ DEFAULT = {
               "тихий режим", "диспетчер статус", "кластер статус", "ускорение статус", "хватит", "стоп"],
 }
 HARD_DENY = re.compile(r"выключи (компьютер|пк|систему)|выруби|перезагруз|удали|форматир|нажми|подтвержда|"
-                       r"парол|убей|заверши процесс|закрой процесс|sudo|rm\s|del\s|powershell|cmd\b", re.I)
+                       r"парол|убей|заверши процесс|закрой процесс|sudo|rm\s|del\s|powershell|cmd\b|"
+                       r"заверш|заблокир|закрой|выйди из|выход из|shutdown|reboot|logoff|реестр|regedit|"
+                       r"сотри|очисти|установи|скачай", re.I)
 READ_CMD = ("mv -f ~/jarvis/to_pc.txt ~/jarvis/to_pc.work 2>/dev/null; "
             "cat ~/jarvis/to_pc.work 2>/dev/null; rm -f ~/jarvis/to_pc.work")
 REPLY_CMD = "mkdir -p ~/jarvis; cat >> ~/jarvis/from_pc.txt"
@@ -109,13 +111,23 @@ def _ssh(ip, remote, inp=None, timeout=20):
         creationflags=flags
     )
 
+_addr_warned = False
+
+
 def poll_once(run, cfg, now=None, ssh=_ssh, find_ip=None):
     """Один опрос. run(команда) -> принято ли. Возвращает число выполненных. ssh/find_ip подменяются в тестах."""
     sp = None
+    global _addr_warned
     if find_ip is None:
         sp = _sync()
         find_ip = sp.find_phone_ip
-    ip = find_ip()
+    try:
+        ip = find_ip()
+    except UnicodeError:      # пустой/неверный адрес телефона (метка idna): не ошибка опроса, а настройка
+        if not _addr_warned:
+            _addr_warned = True
+            _log("адрес телефона не задан или неверный (sync_phone.json): опрос очереди пропускается")
+        return None
     if not ip:
         return None   # телефона нет в сети
     res = ssh(ip, READ_CMD)

@@ -102,6 +102,8 @@ SCHEMA = {
     "pc_agent_enabled": (False, "bool"),
     "pc_agent_bind": ("local", "choice", ("local", "lan", "tailscale")),
     "pc_agent_port": (8765, "int", 1024, 65535),
+    "hiss_stop": (False, "bool"),
+    "hiss_ratio": (0.7, "float", 0.3, 0.95),
     # почта (Gmail, только чтение); логин и пароль приложения хранятся не здесь, а в secrets_store
     "mail_filter": ("important", "choice", ("important", "primary", "all")),
     "mail_subjects": (True, "bool"),            # зачитывать темы писем вслух

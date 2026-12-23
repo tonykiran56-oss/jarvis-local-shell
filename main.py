@@ -7,6 +7,8 @@ from skills import hwctl
 import sounddevice as sd
 import numpy as np
 from vosk import Model, KaldiRecognizer, SetLogLevel
+import console_tee
+console_tee.install()
 
 from commands import handle, start_reminders, act_interrupt, INTERRUPT_WORDS, WAKE_PHRASES
 from jarvis_audio import say_file, is_speaking
@@ -15,6 +17,10 @@ try:
 except ImportError:      # старый jarvis_audio без защиты от эха
     def is_echo(text): return False
 import textbridge  # текстовый ввод и кнопка микрофона из окна управления
+try:
+    import hiss_detect  # прерывание озвучки шипением «ш-ш-ш» (по умолчанию выключено: settings hiss_stop)
+except Exception:
+    hiss_detect = None
 from cmdworker import CommandWorker  # команды выполняются в отдельном потоке: микрофон не глохнет
 
 try:
@@ -92,6 +98,10 @@ def listen(rec, rate, device, worker):
     """Слушает микрофон. Возвращает "stop" (Ctrl+C) или "stall" (поток замолчал: нужен перезапуск)."""
     was_speaking = False
     last_cb[0] = time.time()
+    try:
+        hiss = hiss_detect.make(rate) if hiss_detect else None   # None, если выключено в настройках
+    except Exception:
+        hiss = None
     with sd.RawInputStream(samplerate=rate, blocksize=8000, device=device,
                            dtype="int16", channels=1, callback=callback):
         while True:
@@ -107,6 +117,17 @@ def listen(rec, rate, device, worker):
                 if is_speaking():
                     was_speaking = True
                     data = audio_q.get(timeout=0.1)
+                    if hiss is not None:
+                        try:
+                            hit = hiss.feed(data)
+                        except Exception:
+                            hit = False
+                        if hit:
+                            print("!!! BARGE-IN: шипение «ш-ш-ш» !!!")
+                            act_interrupt()
+                            rec.Reset()
+                            with audio_q.mutex: audio_q.queue.clear()
+                            continue
                     text, final = barge_text(rec, data)
                     if is_barge_phrase(text):
                         print(f"!!! BARGE-IN: '{text}' !!!")
@@ -119,6 +140,8 @@ def listen(rec, rate, device, worker):
                     continue
                 if was_speaking:  # Джарвис договорил: сбрасываем обрывки его же речи
                     was_speaking = False
+                    if hiss is not None:
+                        hiss.reset()
                     time.sleep(0.5)   # хвост эха из колонок
                     rec.Reset()
                     with audio_q.mutex: audio_q.queue.clear()

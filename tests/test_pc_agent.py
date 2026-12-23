@@ -102,6 +102,37 @@ class T(unittest.TestCase):
         self.assertFalse(pc_agent.addr_allowed(ip(8, 8, 8, 8)))
         self.assertTrue(pc_agent.addr_allowed(ip(100, 64, 0, 9)))
 
+    def test_deny_extra(self):
+        for ph in ("погода завершить процесс", "что в окне заблокируй", "громче реестр", "статус закрой всё"):
+            self.assertTrue(phone_queue.HARD_DENY.search(ph), ph)
+        safe = list(phone_queue.DEFAULT["allow"]) + ["стоп", "выключи микрофон", "что в окне", "хватит", "тише"]
+        for ph in safe:
+            self.assertFalse(phone_queue.HARD_DENY.search(ph), ph)
+
+    def test_cli(self):
+        import io, contextlib, sys, types
+        fake = types.SimpleNamespace(store={}, set=lambda n, v: fake.store.__setitem__(n, v),
+                                     delete=lambda n: fake.store.pop(n, None), get=lambda n, d="": fake.store.get(n, d))
+        old = sys.modules.get("secrets_store")
+        sys.modules["secrets_store"] = fake
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertEqual(pc_agent._cli(["token"]), 0)
+            tok = fake.store["PC_AGENT_TOKEN"]
+            self.assertTrue(pc_agent.valid_token(tok)); self.assertIn(tok, buf.getvalue())
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(pc_agent._cli(["enable", "bad"]), 2)
+                self.assertEqual(pc_agent._cli(["enable", "lan", "80"]), 2)
+                self.assertEqual(pc_agent._cli(["nope"]), 2)
+                self.assertEqual(pc_agent._cli(["delete-token"]), 0)
+            self.assertNotIn("PC_AGENT_TOKEN", fake.store)
+        finally:
+            if old is None:
+                sys.modules.pop("secrets_store", None)
+            else:
+                sys.modules["secrets_store"] = old
+
     def test_token(self):
         t = pc_agent.generate_token()
         self.assertTrue(pc_agent.valid_token(t)); self.assertFalse(pc_agent.valid_token("short"))
