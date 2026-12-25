@@ -8,7 +8,8 @@
 В окне:     import textbridge; textbridge.send("code", "напиши функцию сортировки")
 Режимы: cmd — как фраза голосом; ask — вопрос умному режиму; code — вопрос Qwen 8B (код);
         deep — «подумай глубже»; mic — on/off микрофон; reload — перечитать settings.json; say — произнести фразу;
-        stop — прервать ответ и речь; tts — on/off озвучку."""
+        stop — прервать ответ и речь; tts — on/off озвучку;
+        quit — выключить ассистента (как голосовая команда выключения)."""
 import json
 import os
 import secrets
@@ -21,7 +22,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HOST, PORT = "127.0.0.1", 5055
 TOKEN_FILE = os.path.join(BASE_DIR, "ipc.token")
 MAX_BYTES = 100_000
-MODES = ("cmd", "ask", "code", "deep", "mic", "reload", "say", "stop", "tts")
+MODES = ("cmd", "ask", "code", "deep", "mic", "reload", "say", "stop", "tts", "quit")
 
 mic_active = True   # главный цикл main.py смотрит сюда
 _token = ""
@@ -60,6 +61,10 @@ def _dispatch(mode: str, text: str):
     if mode == "stop":
         from commands import act_interrupt
         act_interrupt()
+        return
+    if mode == "quit":
+        from commands import act_stop
+        act_stop()
         return
     if mode == "tts":
         import jarvis_audio
