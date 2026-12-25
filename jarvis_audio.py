@@ -71,8 +71,13 @@ def label() -> str:
         return "Ассистент"
 
 
+MUTE_FILE = os.path.join(BASE_DIR, "output", "mute.flag")   # кнопка звука в панели
+
+
 def tts_enabled() -> bool:
-    """Озвучка включена? (settings.json: tts_enabled; при любой ошибке считаем, что включена)."""
+    """Озвучка включена? (кнопка в панели, затем settings.json: tts_enabled; при ошибке считаем, что включена)."""
+    if os.path.exists(MUTE_FILE):
+        return False
     try:
         import settings
         return bool(settings.get("tts_enabled"))

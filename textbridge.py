@@ -7,22 +7,36 @@
 В main.py:  import textbridge; textbridge.start()   и   if not textbridge.mic_active: ...
 В окне:     import textbridge; textbridge.send("code", "напиши функцию сортировки")
 Режимы: cmd — как фраза голосом; ask — вопрос умному режиму; code — вопрос Qwen 8B (код);
-        deep — «подумай глубже»; mic — on/off микрофон; reload — перечитать settings.json; say — произнести фразу."""
+        deep — «подумай глубже»; mic — on/off микрофон; reload — перечитать settings.json; say — произнести фразу;
+        stop — прервать ответ и речь; tts — on/off озвучку."""
 import json
 import os
 import secrets
 import socket
 import sys
 import threading
+import time
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HOST, PORT = "127.0.0.1", 5055
 TOKEN_FILE = os.path.join(BASE_DIR, "ipc.token")
 MAX_BYTES = 100_000
-MODES = ("cmd", "ask", "code", "deep", "mic", "reload", "say")
+MODES = ("cmd", "ask", "code", "deep", "mic", "reload", "say", "stop", "tts")
 
 mic_active = True   # главный цикл main.py смотрит сюда
 _token = ""
+
+
+def _addressed(text: str) -> str:
+    """Текст из окна или с телефона всегда обращён к ассистенту: подставить его текущее имя
+    (без имени handle() игнорирует команду вне открытой сессии)."""
+    from commands import WAKE_PHRASES
+    text = text.strip()
+    if text.lower().startswith("джарвис "):   # имя, зашитое в старых вызовах
+        text = text[len("джарвис "):].strip()
+    if any(w in text.lower() for w in WAKE_PHRASES):
+        return text
+    return f"{WAKE_PHRASES[0]} {text}"
 
 
 def _dispatch(mode: str, text: str):
@@ -43,10 +57,26 @@ def _dispatch(mode: str, text: str):
         mic_active = text.strip().lower() in ("on", "1", "true", "вкл")
         print("[окно] микрофон:", "включён" if mic_active else "выключен")
         return
+    if mode == "stop":
+        from commands import act_interrupt
+        act_interrupt()
+        return
+    if mode == "tts":
+        import jarvis_audio
+        on = text.strip().lower() in ("on", "1", "true", "вкл")
+        if on:
+            if os.path.exists(jarvis_audio.MUTE_FILE):
+                os.remove(jarvis_audio.MUTE_FILE)
+        else:
+            os.makedirs(os.path.dirname(jarvis_audio.MUTE_FILE), exist_ok=True)
+            open(jarvis_audio.MUTE_FILE, "w").close()
+            jarvis_audio.stop_speaking()
+        print("[окно] озвучка:", "включена" if on else "выключена")
+        return
     from commands import handle, ask_smart  # позже: окно импортирует этот файл и не должно грузить всего Джарвиса
     from smart_mode import smart
     if mode == "cmd":
-        handle(text)
+        handle(_addressed(text))
         return
     smart.enabled = True
     if mode == "code":
@@ -91,6 +121,25 @@ def _run(mode, text):
         print("[окно] ошибка:", repr(e))
 
 
+BUSY_FILE = os.path.join(BASE_DIR, "output", "busy.flag")   # панель по нему показывает «Стоп»
+
+
+def _busy_loop():
+    """Пока ассистент думает или говорит, обновляем файл-метку."""
+    while True:
+        try:
+            commands, audio = sys.modules.get("commands"), sys.modules.get("jarvis_audio")
+            if getattr(commands, "_ask_state", "") or (audio is not None and audio.is_speaking()):
+                os.makedirs(os.path.dirname(BUSY_FILE), exist_ok=True)
+                with open(BUSY_FILE, "w") as f:
+                    f.write("1")
+            elif os.path.exists(BUSY_FILE):
+                os.remove(BUSY_FILE)
+        except OSError:
+            pass
+        time.sleep(0.3)
+
+
 def start():
     """Запустить приём текста из окна. Безопасно вызывать один раз при старте main.py."""
     global _token
@@ -115,6 +164,7 @@ def start():
             threading.Thread(target=_serve_conn, args=(conn,), daemon=True).start()
 
     threading.Thread(target=loop, daemon=True).start()
+    threading.Thread(target=_busy_loop, daemon=True).start()
     print(f"[окно] текстовый ввод принимается на {HOST}:{PORT}")
     return True
 

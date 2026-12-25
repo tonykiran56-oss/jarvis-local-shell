@@ -316,6 +316,21 @@ def remove(fragment):
             db.close()
 
 
+def remove_exact(*texts):
+    """Убрать из индекса именно эти записи (в отличие от remove, без поиска по части текста)."""
+    global _cache
+    hashes = [(_hash(_clean(t)),) for t in texts if _clean(t)]
+    with _lock:
+        db = _connect()
+        try:
+            n = db.executemany("DELETE FROM vec WHERE h=?", hashes).rowcount
+            db.commit()
+            _cache = None
+            return n
+        finally:
+            db.close()
+
+
 def sync_from_sqlite(db_file, table, column, kind="fact"):
     """Разово перенести тексты из существующей базы (только чтение). Возвращает (добавлено, всего)."""
     for name in (table, column):

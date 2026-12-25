@@ -370,6 +370,21 @@ def _memory_context(question: str) -> str:
         return ""
 
 
+TPS_FILE = os.path.join(OUT_DIR, "tps.json")   # читает панель (sensors.py)
+
+
+def _note_tps(data):
+    """llama-server кладёт скорость в timings последнего куска ответа."""
+    try:
+        tps = float(data["timings"]["predicted_per_second"])
+        if tps > 0:
+            os.makedirs(OUT_DIR, exist_ok=True)
+            with open(TPS_FILE, "w", encoding="utf-8") as f:
+                json.dump({"tps": tps}, f)
+    except (KeyError, TypeError, ValueError, OSError):
+        pass
+
+
 def _send_telegram(text: str):
     token, chat = os.environ.get("TG_BOT_TOKEN", ""), os.environ.get("TG_CHAT_ID", "")
     if not (token and chat):
@@ -739,7 +754,9 @@ class SmartMode:
                     if data == "[DONE]":
                         break
                     try:
-                        piece = json.loads(data)["choices"][0]["delta"].get("content")
+                        chunk = json.loads(data)
+                        _note_tps(chunk)
+                        piece = chunk["choices"][0]["delta"].get("content")
                     except (ValueError, KeyError, IndexError, AttributeError):
                         continue
                     if piece:
@@ -821,6 +838,7 @@ class SmartMode:
                         data = json.loads(line[5:].strip())
                     except ValueError:
                         continue
+                    _note_tps(data)
                     piece = data.get("content") or ""
                     parts.append(piece)
                     if piece and self._streaming and self.stream is not None:

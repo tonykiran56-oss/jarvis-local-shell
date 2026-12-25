@@ -153,6 +153,23 @@ def get_notes(limit=5, include_secrets=False) -> list:
     return out[:limit]
 
 
+def delete_entry(table: str, rowid: int) -> bool:
+    """Удалить один факт или заметку (кнопка в панели) вместе с записью в смысловом индексе."""
+    column = {"facts": "fact", "notes": "text"}[table]     # только эти две таблицы
+    with sqlite3.connect(DB_PATH) as conn:
+        row = conn.execute(f"SELECT {column} FROM {table} WHERE id=?", (rowid,)).fetchone()
+        if not row:
+            return False
+        conn.execute(f"DELETE FROM {table} WHERE id=?", (rowid,))
+        rest = [r[0] for r in conn.execute("SELECT fact FROM facts UNION ALL SELECT text FROM notes")]
+    text = row[0]
+    same = {_clean_fact(text).lower(), " ".join(text.split()).lower()}
+    still_there = any(_clean_fact(r).lower() in same for r in rest)   # дубликат остался: индекс не трогаем
+    if memory_vec is not None and not still_there:
+        memory_vec.remove_exact(text, _clean_fact(text))
+    return True
+
+
 # ---------- смысловой поиск ----------
 def _search_raw(query: str, limit=4) -> list:
     """Записи с пометкой secret (для внутреннего использования)."""
