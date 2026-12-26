@@ -145,18 +145,35 @@ def _busy_loop():
         time.sleep(0.3)
 
 
+def _other_assistant() -> bool:
+    """На порту уже отвечает ассистент? На пустой ключ он говорит denied."""
+    try:
+        with socket.create_connection((HOST, PORT), timeout=3) as s:
+            s.sendall(b'{"token": "", "mode": "ping"}\n')
+            return s.recv(64).strip() == b"denied"
+    except OSError:
+        return False
+
+
 def start():
     """Запустить приём текста из окна. Безопасно вызывать один раз при старте main.py."""
     global _token
     _token = secrets.token_hex(16)
     try:
-        with open(TOKEN_FILE, "w", encoding="utf-8") as f:
-            f.write(_token)
         srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        # в Windows SO_REUSEADDR пускает второй экземпляр на тот же порт, поэтому порт занимаем монопольно
+        exclusive = getattr(socket, "SO_EXCLUSIVEADDRUSE", None)
+        srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR if exclusive is None else exclusive, 1)
         srv.bind((HOST, PORT))
         srv.listen(4)
+        # ключ пишем только когда порт наш: иначе затрём ключ уже работающего ассистента
+        with open(TOKEN_FILE, "w", encoding="utf-8") as f:
+            f.write(_token)
     except OSError as e:
+        if _other_assistant():
+            print("[окно] ассистент уже запущен: второй экземпляр закрывается")
+            sys.stdout and sys.stdout.flush()
+            os._exit(0)
         print(f"[окно] мост не запущен ({type(e).__name__}): текстовый ввод из окна работать не будет")
         return False
 
