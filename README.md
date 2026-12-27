@@ -6,6 +6,16 @@ A local shell for your PC, inspired by the concept of J.A.R.V.I.S. **This projec
 
 **A local, offline voice-assistant framework for Windows, built around one rule: the model never runs code.**
 
+<p align="center">
+  <img src="screenshots/1.jpg" width="210" alt="Sovereign Shell screenshot 1">
+  <img src="screenshots/2.jpg" width="210" alt="Sovereign Shell screenshot 2">
+  <img src="screenshots/3.jpg" width="210" alt="Sovereign Shell screenshot 3">
+  <img src="screenshots/4.jpg" width="210" alt="Sovereign Shell screenshot 4">
+  <img src="screenshots/5.jpg" width="210" alt="Sovereign Shell screenshot 5">
+  <img src="screenshots/6.jpg" width="210" alt="Sovereign Shell screenshot 6">
+  <img src="screenshots/7.jpg" width="210" alt="Sovereign Shell screenshot 7">
+</p>
+
 Speech goes in (Vosk), a router maps it to *whitelisted* actions, and every skill you load is hash-checked, versioned and reversible. Everything runs on your own machine and needs no cloud account. The network is used only for features you explicitly invoke or enable (for example web search, Telegram, or the PC Agent link to the Android app).
 
 > **Status: Alpha.** The core starts and passes its phrase tests on clean Windows 10 installs. Voice input and a spoken reply have been verified on a small number of machines only. Expect rough edges. Voice commands are currently **Russian**. Ready-made builds (installer and portable zip) are on the [Releases](https://github.com/tonykiran56-oss/jarvis-local-shell/releases) page; they are marked pre-release and are **not code-signed**, so Windows SmartScreen will warn.
