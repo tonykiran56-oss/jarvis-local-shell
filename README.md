@@ -186,6 +186,14 @@ The code in this repository is free (Apache-2.0, commercial use allowed) and wil
 
 Models, voices and third-party programs are not part of the code and keep their own licenses (see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)). Requests: GitHub Issues.
 
+## Support the project
+
+If you find Sovereign Shell useful and want to support development, you can send a tip in **TON** or **USDT (TON network)**:
+
+```text
+UQA4nDcmshBgzv-wAUvqLz7OGmbenvJ2BYdcVUHQC_1_Bad6
+```
+
 ## License
 
 Apache License 2.0, see [LICENSE](LICENSE). Third-party components and their licenses are listed in [NOTICE.md](NOTICE.md); models and voices are **not** distributed with this repository and keep their own licenses.
