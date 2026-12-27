@@ -1,5 +1,7 @@
 # Sovereign Shell (core)
 
+[![Support via TON](https://shields.io)](#support-the-project)
+
 *Formerly published as "Jarvis Local Shell". The repository name `jarvis-local-shell` is kept for now.*
 
 A local shell for your PC, inspired by the concept of J.A.R.V.I.S. **This project is not affiliated with Marvel or Disney.**
