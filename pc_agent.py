@@ -140,7 +140,7 @@ def _to_ms(v):
     except (TypeError, ValueError):
         pass
     try:
-        return int(time.mktime(time.strptime(str(v)[:19].replace("T", " "), "%Y-%m-%d %H:%M:%S")) * 1000)
+        return int(time.mktime(time.strptime((str(v)[:19].replace("T", " ") + ":00")[:19], "%Y-%m-%d %H:%M:%S")) * 1000)
     except (ValueError, OverflowError):
         return _now_ms()
 
@@ -320,7 +320,7 @@ def make_handler(ctx):
                 return
             path = self.path.split("?")[0]
             if path == "/health":
-                self._json(200, {"status": "ok"})
+                self._json(200, {"status": "ok", "agent_version": "1.3.0"})
             elif path == "/api/v1/memory":
                 self._json(200, {"entries": ctx.pc_entries() + ctx.phone_entries()})
             else:

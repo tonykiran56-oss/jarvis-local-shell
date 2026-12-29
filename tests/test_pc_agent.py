@@ -132,6 +132,8 @@ class T(unittest.TestCase):
                 sys.modules.pop("secrets_store", None)
             else:
                 sys.modules["secrets_store"] = old
+    def test_date_without_seconds(self):
+        self.assertEqual(pc_agent._to_ms("2026-01-02 10:00"), pc_agent._to_ms("2026-01-02 10:00:00"))
 
     def test_token(self):
         t = pc_agent.generate_token()
