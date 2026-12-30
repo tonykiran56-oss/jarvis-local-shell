@@ -52,6 +52,7 @@ import numpy as np
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "memory_vec.db")
 EMBED_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"  # русский поддерживает
+MODEL_DIR = os.path.join(os.environ.get("LOCALAPPDATA", BASE_DIR), "SovereignShell", "embed")
 MIN_SCORE = 0.35          # косинус ниже этого не считается совпадением по смыслу; подстройте по опыту
 PROMPT_MIN_SCORE = 0.45   # для подсказок модели берём только более уверенные совпадения по смыслу
 KW_MIN = 0.5              # по словам: доля слов вопроса, которая должна встретиться в записи
@@ -168,7 +169,7 @@ def _embed(texts):
         try:
             if _model is None:
                 from fastembed import TextEmbedding  # pip install fastembed
-                _model = TextEmbedding(model_name=EMBED_MODEL)
+                _model = TextEmbedding(model_name=EMBED_MODEL, cache_dir=MODEL_DIR, local_files_only=True)
                 if not _watch_started:
                     _watch_started = True
                     threading.Thread(target=_unload_later, daemon=True).start()
