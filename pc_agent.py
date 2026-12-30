@@ -320,7 +320,7 @@ def make_handler(ctx):
                 return
             path = self.path.split("?")[0]
             if path == "/health":
-                self._json(200, {"status": "ok", "agent_version": "1.3.0"})
+                self._json(200, {"status": "ok", "agent_version": "1.3.1"})
             elif path == "/api/v1/memory":
                 self._json(200, {"entries": ctx.pc_entries() + ctx.phone_entries()})
             else:
